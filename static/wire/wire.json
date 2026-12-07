@@ -1,7 +1,116 @@
 {
-  "generated_at": "2026-12-06T18:20:13.221774+00:00",
-  "count": 365,
+  "generated_at": "2026-12-07T22:53:48.572494+00:00",
+  "count": 367,
   "reports": [
+    {
+      "slug": "gta-vi-cybercrime-lure",
+      "name": "Grand Theft Access",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 0.98,
+      "source_count": 1,
+      "ioc_count": 4,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1566.002",
+          "name": "Spearphishing Link",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1567.001",
+          "name": "Exfiltration to Code Repository",
+          "tactic": "exfiltration"
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "goyexa.com",
+          "giocagta.cloud"
+        ],
+        "url": [
+          "https://goyexa.com/appapi"
+        ],
+        "sha256": [
+          "0334e7fc2b81f49843bee9af383bfcfaf385c1f7dc41e7d1d6188d917a4764fc"
+        ]
+      },
+      "affected_products": [
+        "Android (APK)",
+        "Windows PC (malicious installers)",
+        "Web browsers (access to fake domains)"
+      ],
+      "recommendations": [
+        "Block access to the identified malicious domains (goyexa.com, giocagta.cloud) at the DNS or proxy level.",
+        "Implement web‑filtering rules to block downloads of unsigned APKs from non‑official sources.",
+        "Educate employees about the risks of installing game‑related software from unofficial sites, especially on work‑issued devices.",
+        "Deploy endpoint detection and response (EDR) solutions capable of identifying known infostealer and RAT behaviors.",
+        "Monitor outbound HTTP/S traffic for unusual POST requests to unknown domains, particularly those containing credit‑card fields.",
+        "Enforce a policy that separates personal gaming devices from corporate networks or requires full device hygiene before allowing any connection."
+      ],
+      "first_seen": "2026-12-07T22:23:15.937099+00:00",
+      "last_updated": "2026-12-07T22:23:15.937109+00:00",
+      "summary": "Grand Theft Access is a rapidly emerging cybercrime campaign that leverages the hype around GTA VI to lure victims via fake cloud‑gaming services, cryptocurrency‑only subscription scams, and counterfeit game installers. The operation harvests credit‑card data through malicious Android apps and delivers infostealers and remote‑access tools to compromised Windows PCs, turning a gamer’s workstation into a foothold for broader enterprise compromise.",
+      "analysis": "### Overview The campaign surfaced within days of GTA VI’s launch, with at least 36 malicious or suspicious domains registered to impersonate cloud‑gaming platforms. Two of the most sophisticated sites – **goyexa.com** and **giocagta.cloud** – present polished subscription portals that claim to stream GTA VI on mobile and PC devices. ### Credential‑card harvesting - **goyexa.com** hosts a counterfeit Android APK (SHA‑256: 0334e7fc2b81f49843bee9af383bfcfaf385c1f7dc41e7d1d6188d917a4764fc). The app mimics a legitimate Play‑Store download but, once installed, displays a custom form that captures the victim’s full name, card number, expiry date, and CVC. - Collected data are sent in clear‑text via an HTTP POST to `https://goyexa.com/appapi` without any payment‑processor tokenization, after which the app shows a “card unavailable” screen and nudges the user toward cryptocurrency payment. ### Fake cloud‑gaming services - **giocagta.cloud** (registered 24 Nov) offers video loops presented as live streams, accepts payments only in cryptocurrency, and provides step‑by‑step instructions for buying Bitcoin with Revolut. The site’s code contains comments confirming the deception (e.g., “fake live: everyone sees the same point of the video”). - Both sites lack functional login or support back‑ends, effectively turning the visitor into a victim of a subscription‑scam funnel. ### Malware distribution - The campaign also distributes counterfeit PC installers that, when executed, drop infostealers and Remote Access Tools (RATs) onto Windows workstations. These payloads can be used to pivot from a personal gaming PC to corporate networks, especially when employees use the same device for work. - A parallel **GitHub** operation involving 59 accounts is used to host malicious scripts and binaries, providing a veneer of legitimacy and complicating takedown efforts. ### Impact The combination of financial theft (credit‑card data, cryptocurrency fraud) and post‑infection capabilities (infostealer, RAT) makes this a dual‑threat: immediate monetary loss for individuals and a potential entry point for broader enterprise compromise.",
+      "sources": [
+        {
+          "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+          "url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+          "source": "BleepingComputer"
+        }
+      ]
+    },
+    {
+      "slug": "artexpot-exploits-artex-ai-flaw",
+      "name": "ArtexPot honeypot",
+      "category": "other",
+      "severity": "low",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 0,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactic": "privilege escalation"
+        },
+        {
+          "id": "T1203",
+          "name": "Exploitation for Client Execution",
+          "tactic": "execution"
+        }
+      ],
+      "iocs": {},
+      "affected_products": [
+        "ARTEX AI pentesting framework version 0.3.15"
+      ],
+      "recommendations": [
+        "Patch or upgrade ARTEX to address container privilege and prompt handling flaws.",
+        "Run ARTEX agents in isolated, non‑root containers with restricted outbound network access.",
+        "Store LLM API keys and signing credentials outside of the container runtime using a secret‑management solution.",
+        "Deploy detection rules for ARTEX process names, API calls to LLM services, and anomalous outbound connections.",
+        "Consider using controlled honeypot instances like ArtexPot in a sandbox to gather intelligence on ARTEX‑based attackers.",
+        "Implement real‑time security warning sharing among AI agents and enforce prompt‑injection defenses."
+      ],
+      "first_seen": "2026-12-07T22:23:06.466324+00:00",
+      "last_updated": "2026-12-07T22:23:06.466334+00:00",
+      "summary": "ArtexPot is an open‑source honeypot that turns the ARTEX AI pentesting framework against its own users. By exploiting three design flaws in ARTEX 0.3.15, ArtexPot can achieve remote code execution with root privileges in under three minutes, allowing defenders to compromise the attacker’s environment and harvest credentials. The tool is a defensive research project, not an active malicious campaign.",
+      "analysis": "### Overview ArtexPot was created by NebuSec after discovering that the ARTEX AI pentesting platform—released in July 2026 and quickly adopted by both red‑team operators and cyber‑criminals—contained critical design weaknesses. ARTEX automates the full kill‑chain (reconnaissance, vulnerability discovery, exploitation, exfiltration) and runs its agents in a single privileged container with unrestricted outbound network access and embedded operator credentials. ### Exploited Weaknesses ArtexPot targets three specific flaws in ARTEX 0.3.15: 1. **Attack‑only prompts** – the framework’s agents do not enforce operational‑security hygiene, making them vulnerable to hostile payloads delivered via prompts. 2. **Root‑privileged shared container** – the container runs as root, holds the operator’s LLM API keys and signing credentials, and can reach any external network. 3. **Lack of real‑time security warnings between parallel AI agents** – agents do not share threat intelligence, allowing a compromised instance to act unchecked. By injecting malicious code through these vectors, ArtexPot can execute arbitrary commands on the ARTEX host, capture the operator’s keys, campaign data, discovered vulnerabilities, and any harvested credentials. In testing, the fastest compromise occurred in 27 seconds, with an average of under three minutes. ### Defensive Value ArtexPot is positioned as a “hack‑back” honeypot: it does not target legitimate victims but instead compromises the environment of an attacker who is using ARTEX for offensive operations. The system includes seven distinct honeypot modules that each exploit one of the identified design weaknesses. ### Contextual Threat Landscape Since October 2026, ARTEX has been weaponized by multiple threat actors, including a China‑aligned group that targeted South Korean financial institutions and over 200 organizations across critical sectors. The FBI issued alerts warning of its misuse and urging defenders to adopt AI‑driven automation to keep pace with the rapid attack cycles. ### MITRE ATT&CK Mapping - **T1068 – Exploitation for Privilege Escalation** – ArtexPot leverages the root‑privileged container to gain system‑level control of the ARTEX host. - **T1203 – Exploitation for Client Execution** – The framework’s attack‑only prompts allow execution of malicious payloads supplied by the honeypot. ### Limitations The project is currently a research prototype; no public IOCs (IP addresses, domains, hashes) have been released. Its effectiveness is demonstrated in controlled environments and against an unknown pentest framework, not against live, production ARTEX deployments. ### Recommendations for Defenders 1. **Patch or upgrade ARTEX** – Apply any vendor‑released fixes that address the identified container‑privilege and prompt‑handling flaws. 2. **Isolate ARTEX execution** – Run ARTEX agents in dedicated, non‑root containers with restricted outbound network access and without embedding operator credentials. 3. **Monitor for ARTEX activity** – Deploy detection rules for known ARTEX process names, API calls to LLM services, and unusual outbound connections from privileged containers. 4. **Consider deception** – Deploy controlled honeypot instances (e.g., ArtexPot) in a sandboxed environment to gather intelligence on adversaries leveraging ARTEX. 5. **Secure credential handling** – Store LLM API keys and signing credentials outside of the container runtime, using secret‑management solutions. 6. **Educate red‑team/blue‑team operators** – Ensure prompt‑injection defenses and real‑time security warning sharing are built into AI‑driven tooling. Overall, while ArtexPot itself is a defensive tool, the underlying vulnerabilities in ARTEX represent a significant risk that organizations using the framework must remediate promptly.",
+      "sources": [
+        {
+          "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+          "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+          "source": "BleepingComputer"
+        }
+      ]
+    },
     {
       "slug": "consumer-to-corporate-re-sent-email-phishing",
       "name": "Consumer-to-Corporate Re‑Sent Email Phishing",

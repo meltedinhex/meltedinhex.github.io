@@ -1,7 +1,58 @@
 {
-  "generated_at": "2026-12-07T22:53:48.572494+00:00",
-  "count": 367,
+  "generated_at": "2026-12-08T21:31:50.449018+00:00",
+  "count": 368,
   "reports": [
+    {
+      "slug": "sharepoint-zero-day-exploitation-2025",
+      "name": "Microsoft SharePoint Server Zero-Day Vulnerabilities (July 2025)",
+      "category": "vulnerability",
+      "severity": "high",
+      "confidence": 0.85,
+      "faithfulness": 0.85,
+      "source_count": 1,
+      "ioc_count": 0,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactic": "privilege escalation"
+        }
+      ],
+      "iocs": {},
+      "affected_products": [
+        "Microsoft SharePoint Server (on‑premises)",
+        "Microsoft SharePoint Server 2019",
+        "Microsoft SharePoint Server 2016"
+      ],
+      "recommendations": [
+        "Enable Antimalware Scan Interface (AMSI) integration on all SharePoint servers.",
+        "Deploy Microsoft Defender Antivirus or an equivalent next‑generation anti‑malware solution with behavioral detection capabilities.",
+        "Rotate ASP.NET machine keys on affected servers to invalidate potentially stolen keys.",
+        "If patches cannot be applied immediately, disconnect compromised SharePoint servers from the internet to prevent further exploitation.",
+        "Implement a layered defense model for MSP customers: behavioral detection, rapid response/isolation, continuous vulnerability assessment, hardened administration, and verified backup/recovery.",
+        "Leverage an integrated platform (e.g., Acronis Cyber Platform) to unify EDR/XDR, patch management, and backup for rapid containment and recovery during patch gaps.",
+        "Maintain up‑to‑date incident response playbooks that include isolation workflows for zero‑day exploits on critical on‑premises applications."
+      ],
+      "first_seen": "2026-12-08T21:06:14.626827+00:00",
+      "last_updated": "2026-12-08T21:06:14.626837+00:00",
+      "summary": "In July 2025 attackers leveraged two critical zero‑day vulnerabilities in on‑premises Microsoft SharePoint Server, compromising at least 85 servers worldwide before emergency patches were released. The exploit bypassed existing protections, highlighting the need for layered, behavior‑based defenses and rapid containment capabilities for Managed Service Providers (MSPs) during the patch gap.",
+      "analysis": "### Incident Overview - **Target**: Microsoft SharePoint Server (on‑premises installations). - **Timeline**: Exploitation began in early July 2025, prior to the release of emergency updates. - **Impact**: Researchers identified a minimum of 85 compromised servers across multiple regions. SharePoint Online was not affected. ### Attack Mechanics - **Exploitation Vector**: Attackers leveraged two previously unknown (zero‑day) vulnerabilities to gain initial foothold on publicly‑exposed SharePoint servers. - **Bypassed Defenses**: The exploits evaded protections that had been deployed earlier in the month, indicating that signature‑based defenses alone were insufficient. - **Observed Behaviors**: While the article does not detail payload specifics, the exploitation likely involved: - Execution of malicious code on the server (T1190 – Exploit Public‑Facing Application). - Potential privilege escalation to gain higher‑level access (T1068 – Exploitation for Privilege Escalation). ### Defensive Gaps & Lessons Learned - **Patch Gap Vulnerability**: The window between vulnerability discovery and vendor patch left environments exposed. - **Need for Behavioral Controls**: Traditional AV signatures could not detect the novel exploit; behavioral EDR/XDR was recommended to spot anomalous process activity. - **Rapid Containment**: High‑confidence alerts must trigger predefined isolation workflows to limit spread. - **Recovery Planning**: Tested backups and clean recovery paths are essential when a fix is not yet available. ### Mitigations Recommended by Microsoft 1. **Enable AMSI Integration** – Allows anti‑malware solutions to scan scripts and PowerShell code at runtime. 2. **Deploy Microsoft Defender Antivirus (or equivalent)** – Provides baseline protection and heuristic detection. 3. **Rotate ASP.NET Machine Keys** – Reduces the risk of credential reuse after compromise. 4. **Network Isolation** – Disconnect affected servers from the internet until patches are applied. 5. **Apply Emergency Updates** – Once released, apply them immediately. ### MSP‑Centric Controls (Acronis Cyber Platform) - **Behavioral Detection** – AI/ML‑driven monitoring of process behavior and parent‑child relationships. - **Rapid Response & Isolation** – Automated containment workflows triggered by high‑confidence alerts. - **Unified Patch Management** – Continuous assessment and deployment of patches across tenants. - **Backup & Recovery** – Regular, tested backups to enable swift restoration of clean workloads. Overall, the SharePoint zero‑day underscores the importance of a multi‑layered security posture that can detect, contain, and recover from attacks that occur before a vendor‑issued fix is available.",
+      "sources": [
+        {
+          "title": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
+          "source": "BleepingComputer"
+        }
+      ]
+    },
     {
       "slug": "gta-vi-cybercrime-lure",
       "name": "Grand Theft Access",

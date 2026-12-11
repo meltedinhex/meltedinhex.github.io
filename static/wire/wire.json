@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-10T00:18:23.030629+00:00",
-  "count": 370,
+  "generated_at": "2026-12-11T02:51:54.873850+00:00",
+  "count": 371,
   "reports": [
     {
       "slug": "miasma-supply-chain-attack",
-      "name": "NemesIIS (CVE-2026-142748)",
-      "category": "vulnerability",
+      "name": "NemesIIS (CVE‑2026‑142748)",
+      "category": "exploit",
       "severity": "critical",
       "confidence": 1.0,
-      "faithfulness": 0.95,
-      "source_count": 861,
-      "ioc_count": 2026,
+      "faithfulness": 1.0,
+      "source_count": 879,
+      "ioc_count": 2113,
       "cves": [
         "CVE-2026-45321",
         "CVE-2026-48027",
@@ -851,7 +851,10 @@
         "CVE-2026-126127",
         "CVE-2026-12744",
         "CVE-2026-12745",
-        "CVE-2026-145705"
+        "CVE-2026-145705",
+        "CVE-2026-24224",
+        "CVE-2026-131530",
+        "CVE-2025-20393"
       ],
       "malware_families": [
         "Hades",
@@ -1736,7 +1739,29 @@
         "GhostAction",
         "NemesIIS",
         "BOSSAI",
-        "iis2bleed"
+        "iis2bleed",
+        "Contracon",
+        "CLOUDHAZE",
+        "IronBark",
+        "MisterShellRAT",
+        "QuartzLine",
+        "Zenith",
+        "FinalNimAgent",
+        "MinerMonitor",
+        "Nvalt",
+        "ARTEX-AVK-*",
+        "ARTEX-FLEET-*",
+        "FleetAgent V8",
+        "Mallox ransomware",
+        "ARTEX PRO",
+        "Storm-0940",
+        "Storm-3358",
+        "CoinMiners",
+        "GoodPotato",
+        "webshells",
+        "Lattice",
+        "QuasarRAT",
+        "Mallox"
       ],
       "threat_actors": [
         "Famous Chollima",
@@ -2312,13 +2337,30 @@
         "SnowSoul",
         "United Legion",
         "Chinese-nexus threat actor",
-        "Caspian Raven"
+        "Caspian Raven",
+        "Mora_001",
+        "Netrunner"
       ],
       "ttps": [
         {
           "id": "T1190",
           "name": "Exploit Public-Facing Application",
           "tactic": "initial access"
+        },
+        {
+          "id": "T1606.003",
+          "name": "Forge Web Credentials",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1505.003",
+          "name": "Web Shell",
+          "tactic": "persistence"
+        },
+        {
+          "id": "T1059.005",
+          "name": "Visual Basic",
+          "tactic": "execution"
         }
       ],
       "iocs": {
@@ -2617,6 +2659,18 @@
           "https://wln.ink/iURLPowerShell",
           "https://wln.ink/pURLPer-device",
           "https://wln.ink/u?id=<device-id>URL",
+          "http://149.104.83.63/x.ps1",
+          "http://182.255.88.100/install-1.bat','%TEMP%\\i.bat",
+          "http://<attacker>:58913/<name>.csvDaily",
+          "https://<vcenter>/folder",
+          "https://URL",
+          "http://132.243.175.158:8008/FinalNimAgent.exe",
+          "http://45.39.198.18:8081/install.ps1",
+          "http://182.255.88.100/install-1.bat",
+          "http://180.71.194.241:5999/s',$b",
+          "https://near-copper-alligator.myfilebase.com/ipfs/QmPkifwT7mQMdgm7Cs8ppLyMAb15XMcvVU5qfhfT8B2YUW",
+          "https://localaiphotoshop.com/files/rns.exe",
+          "http://2.57.122.129:9099/inst787795.htaOther",
           "http://77.110.122.58:23205/cons_1.0.1.msi",
           "http://77.110.122.58:44479",
           "http://77.110.122.58",
@@ -2639,7 +2693,12 @@
           "http://206.245.153.56:8088",
           "http://185.205.187.109:8000",
           "http://185.205.187.109",
-          "http://185.106.102.70"
+          "http://185.106.102.70",
+          "http://132.243.175.158",
+          "http://45.39.198.18",
+          "http://149.104.83.63",
+          "http://182.255.88.100",
+          "http://180.71.194.241"
         ],
         "ipv4": [
           "45.153.126.223",
@@ -3408,7 +3467,46 @@
           "46.30.188.124",
           "129.226.91.205",
           "38.102.85.181",
-          "45.39.198.18"
+          "45.39.198.18",
+          "149.104.83.63",
+          "182.255.88.100",
+          "106.54.13.23",
+          "114.66.36.40",
+          "120.199.9.131",
+          "130.94.109.54",
+          "154.66.106.155",
+          "162.35.108.23",
+          "179.43.175.22",
+          "189.105.65.64",
+          "198.200.58.21",
+          "39.109.109.18",
+          "45.86.68.64",
+          "47.97.197.89",
+          "58.87.96.44",
+          "70.34.206.199",
+          "91.92.43.233",
+          "113.44.130.39",
+          "115.231.176.128",
+          "130.12.182.25",
+          "200.125.32.10",
+          "203.91.76.102",
+          "200.125.32.102",
+          "3.3.14.0",
+          "185.103.164.75",
+          "65.108.233.211",
+          "109.104.134.209",
+          "103.183.115.177",
+          "13.143.167.42",
+          "196.251.122.23",
+          "180.71.194.241",
+          "2.57.122.129",
+          "186.240.199.73",
+          "149.104.111.71",
+          "149.104.111.81",
+          "172.105.169.125",
+          "177.231.251.14",
+          "69.48.229.90",
+          "144.208.127.163"
         ],
         "email": [
           "chenyk@163.com",
@@ -3453,7 +3551,8 @@
           "shinycorps@tuta.io",
           "shinysp1ders@tutanota.com",
           "shinysevy@tutamail.com",
-          "shinyc0rpsss@xmpp.jp"
+          "shinyc0rpsss@xmpp.jp",
+          "emailcontraconsu@proton.meransom"
         ],
         "md5": [
           "1f65544978b8ea0e745e573b8ee9684b",
@@ -3754,7 +3853,15 @@
           "63680900b42bf3f41f71c3a4cff80e15",
           "bccf1142ac13d64ffcdc03524654dce6",
           "f145c029cba3dadc64c6caeb9c4357f1",
-          "d9fbb54f63a38c32ba7817ac47c531b8"
+          "d9fbb54f63a38c32ba7817ac47c531b8",
+          "04998b481f41ea8121aea8fc2a7fbafc",
+          "3a15badd0295f2d8217cf123dda6a8fb",
+          "0847db6658aa8a5a4a7493f75a5a83fc",
+          "71608a79f51b7e93bcd818b713db236e",
+          "c4e4ba3b882211ed6fd3bddfe86caed7",
+          "ae69dab74fa773597a49fa1258add8d2",
+          "0b3095be52d0636ccbe2079bea3ef7f4",
+          "55e7909c346b43870512988da1c3a911"
         ],
         "sha1": [
           "b3f2897f2bc797e5b9033faef8c81e92b01cb831",
@@ -4358,33 +4465,53 @@
           "4066a01d6bd9119bc2f99812e2c9d4824d1679103686f5dc25f5bee66deda2ee",
           "ba8ca9e5dd7a27baeef6eb94a08dd0ba8d8f8a01d945c987f656b53f522acd57",
           "0d0ec67ee49d35e22089ec55abffb62ed4a86ef2d2941a87af5a315e2a581de7",
-          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377"
+          "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+          "252e15d1ecbe64f51a634a0ce8903021c7c46ac0cae695f6dd86f298da064541",
+          "2d21e9a8eb5c3ce00c1e24486c2553aedc05797c79b63dd7be259a5f1aa063ef",
+          "74e4899e69fefb32e1655dc637601fbd5b9902cc8e302d437e872017d8ddff09",
+          "8f88e784da8eb0a402c5f4ff9acd384803ed9b6de124f859ffb34863d486c1e4",
+          "b67e9477a0abebe0d9eafdb295c6f085dd8f003f368c138e5529f9e3e728ec6a",
+          "dffb8d9dabf39a4c7acde03b7874cd697293aaa0526be7363fe3c68e1e72b764",
+          "039d3936a82e67488ae8bcf0592a43739964b24f8fbd92c08bf022b879e54327",
+          "a3eafc9d781f3e8c9aa200d832a829a31f265f9aad852cfb683d0023d40cfb11",
+          "e5d4e314f89c13b58851c303c329a921792d534e480c3b708dd9c438d4f74c8b",
+          "2fe824ab076a3ec4a6678f7d08404f6769ccd92dde869bd2df79c486fc8e03ea",
+          "6aa9c8dc48def7d465e47edabc2214da31d466409e0598328c3eb435047b3412",
+          "af34cf2c6c810e03d42acbdaad772276bca3c63e1bb73028f70413638aa56279",
+          "3f5e9e12b33a38d97ed630720c1b121e7fd1b3f46a7bf83784bb0792bb2885d4",
+          "2a4922e6c92700d6e269706010be5008ce6ccf0fefeec11b8d76cbdcb4cb2303",
+          "a2f466c64760b8ff7a13f37cb06ae3ad47c707ae86a865440458e9dc67fa9116",
+          "f50795b7a7c5c139dfd70353666b57195fdc5a35ebc8ce7accb98df70747b844",
+          "281ac51ba67844adaa1288c0691879c291155ff85e3180c10e54d3334bc28a68",
+          "e4840cb02b11002f67bf6bc72b731916d57376ec435c4c62f4ac5bf7ce3078f7",
+          "c592c49c046d89dcbe40d33bea666c6ea2aeba47787be6604f704c1f27b2b86b",
+          "437c1aa6501667fd3df17e23800ac5dfe5fe34621898e938873e72e01d385c62",
+          "6eb3d67d622c680b9d91e872a66e8e05722fe6ebef764a65ee4b4fbdf3fe2fe9",
+          "d0538b83b2356dd4a81141847c0e2caebe4dc8f170be8dd5088efdca948e82b1"
         ]
       },
       "affected_products": [
-        "Microsoft IIS",
+        "Microsoft IIS 8.0",
+        "Microsoft IIS 8.5",
+        "Microsoft IIS 10.0",
+        "Windows Server 2012‑2025 (with IIS/ASP.NET enabled)",
         ".NET Framework 3.5",
-        ".NET Framework 4.6.2‑4.7.2",
-        ".NET Framework 4.8",
-        ".NET Framework 4.8.1",
-        "Windows 10 (1607, 1809, 21H2, 22H2)",
-        "Windows 11 (23H2‑26H2)",
-        "Windows Server 2016‑2025"
+        ".NET Framework 4.6.2‑4.8.1"
       ],
       "recommendations": [
-        "Apply the Microsoft .NET Framework security update (December 2026) and the corresponding Windows security patch on all affected servers.",
-        "Restart IIS services after patching to ensure the updated runtime is loaded.",
-        "If patching cannot be performed immediately, block inbound HTTP requests to ASP.NET endpoints from untrusted networks (e.g., via firewall or WAF).",
-        "Enable IIS Enhanced Logging to capture full request URLs and Range headers, which are required for detecting malformed exploit attempts.",
-        "Deploy the Elastic Security Labs ES|QL detection rules that flag NemesIIS‑specific request patterns in IIS access and error logs.",
-        "Monitor IIS logs for anomalous request paths, especially those containing unexpected characters or unusually long URL segments.",
-        "Validate that no legacy .NET Framework versions remain on internet‑facing servers; upgrade to .NET 5+ or .NET Core where possible.",
-        "Assess for the presence of the companion iis2bleed (CVE‑2026‑145705) and apply its patch; monitor for disclosed `machineKey` values in logs."
+        "Apply Microsoft’s December 2026 security updates for the .NET Framework on all affected Windows Server systems immediately.",
+        "Rotate ASP.NET machine‑key values on all IIS servers after patching; consider regenerating keys on a regular schedule.",
+        "Deploy a Web Application Firewall (WAF) with rules that block the specific NemesIIS request pattern (e.g., malformed URL paths).",
+        "Implement detection rules for the known NemesIIS artifacts (YARA, osquery, ES|QL) and monitor for .compiled files in the Temporary ASP.NET Files directory.",
+        "Search for newly created ASPX files in web‑root directories and for suspicious rewrite rules in `.htaccess` or `web.config` files.",
+        "Enforce least‑privilege for IIS application pools and restrict the ability of the w3wp.exe process to write to the file system.",
+        "Audit and revoke any cloud service credentials harvested from compromised IIS hosts.",
+        "Conduct a full inventory of IIS/ASP.NET installations and de‑activate ASP.NET on servers where it is not required."
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-09T23:58:28.833250+00:00",
-      "summary": "A critical, unauthenticated remote code execution vulnerability (CVE-2026-142748) affecting Microsoft IIS servers that host ASP.NET applications was disclosed on 8 December 2026. Within hours of public disclosure, multiple threat‑intel teams observed active exploitation attempts using crafted HTTP GET requests that inject attacker‑controlled code into the ASP.NET runtime compilation pipeline. The vulnerability impacts a massive attack surface—over 1 million internet‑exposed ASP.NET instances—making rapid remediation essential.",
-      "analysis": "### Technical Overview - **Vulnerability location**: ASP.NET dynamic compilation pipeline in the .NET Framework (versions 3.5, 4.6.2‑4.7.2, 4.8, 4.8.1). The flaw is triggered when an attacker sends a specially‑crafted HTTP request path that is compiled by ASP.NET, allowing arbitrary code injection and execution inside the w3wp.exe process. - **Impact**: Unauthenticated remote code execution (RCE) with the privileges of the web‑application pool. No user interaction is required; a single HTTP GET request can execute attacker‑controlled commands. - **Scope**: All Microsoft IIS deployments running a vulnerable .NET Framework version on Windows 10 (1607, 1809, 21H2, 22H2), Windows 11 (23H2‑26H2) and Windows Server 2016‑2025. In the week before the patch, Cortex Xpanse identified >1.2 million exposed ASP.NET instances across ~869 k IPs, >90 % of which were IIS. ### Exploitation Activity - **Timeline**: Microsoft released a patch on 8 Dec 2026. GreyNoise, Huntress, and other sensors reported exploitation attempts on 9 Dec 2026, confirming that threat actors had operational PoCs. - **Observed behavior**: Attackers send a crafted URL that, when processed by ASP.NET, injects code that is compiled and executed. In some incidents, the request resulted in visible command execution on the server (e.g., `whoami`, file writes). - **Detection challenges**: The exploit runs entirely within the w3wp.exe process and does not spawn child processes, making traditional endpoint‑based alerts ineffective. Detection relies on anomalous patterns in IIS access/error logs (e.g., malformed request paths, unusual `Range` headers when combined with the related iis2bleed CVE‑2026‑145705). ### Related Research & Detection - **Elastic Security Labs** released ES|QL detection rules that parse IIS logs for the malformed request patterns associated with NemesIIS and the companion iis2bleed memory‑disclosure bug. The rules complement endpoint detections that look for post‑exploitation activity. - **Unit 42** highlighted the massive exposure and urged immediate patching, noting that the vulnerability’s CVSS v3.1 score is 9.8 (critical). - **Rapid7** and **Huntress** corroborated the presence of active exploitation in the wild and provided sample payloads for defensive testing. ### Mitigation Status - Microsoft issued a .NET Framework security update and a Windows security update in December 2026. Applying these patches and restarting IIS services eliminates the vulnerability. - Organizations that cannot patch immediately should consider blocking inbound traffic to ASP.NET endpoints from untrusted networks, enabling IIS Enhanced Logging, and deploying the Elastic detection queries to surface suspicious request patterns. ### Open Issues - The vulnerability does not affect .NET 5+, .NET Core, or ASP.NET Core, but third‑party applications that embed the vulnerable runtime may still be at risk. - The companion iis2bleed (CVE‑2026‑145705) can disclose the `machineKey` from `web.config`, potentially enabling further credential theft if chained with NemesIIS. --- **Key Takeaway**: NemesIIS is a high‑impact, actively‑exploited vulnerability with a broad attack surface. Immediate patching, enhanced logging, and log‑based detection are the most effective mitigations.",
+      "last_updated": "2026-12-11T02:22:56.863507+00:00",
+      "summary": "A critical remote code execution flaw in Microsoft IIS/ASP.NET (CVE‑2026‑142748, dubbed NemesIIS) is being actively exploited at scale. Unauthenticated attackers can send a crafted HTTP request to gain code execution in the w3wp.exe process, then use stolen ASP.NET machine keys to forge authentication cookies and deploy persistent web shells. Over 12,000 exploitation attempts have been observed across 47 countries within days of public disclosure.",
+      "analysis": "### Vulnerability Overview - **Identifier**: CVE‑2026‑142748 (NemesIIS) – CVSS 9.8. - **Affected Stack**: Microsoft Internet Information Services (IIS) 8.0, 8.5, and 10.0 with ASP.NET enabled on Windows Server 2012‑2025. The flaw resides in the ASP.NET Framework’s file‑path handling logic, allowing an unauthenticated attacker to execute arbitrary code via a single crafted HTTP request. - **Patch Status**: Microsoft released a patch in the December 2026 cumulative update for the .NET Framework (3.5 and 4.6.2‑4.8.1). The fix does not apply to ASP.NET Core or IIS installations where the vulnerable component is disabled. ### In‑the‑Wild Exploitation - **Scale**: Elastic Security Labs observed ~19,000 alerts on 630 IIS hosts within 24 hours of the public disclosure; ~280 alerts showed clear exploitation or post‑exploitation activity. - **Attacker Behavior**: 1. **Initial RCE** – The crafted request triggers code execution in the IIS worker process (w3wp.exe). 2. **Machine‑Key Harvesting** – Threat actors search for ASP.NET machine‑key files (e.g., `machineKey.config`) and, when found, extract the key to forge authentication cookies (MITRE ATT&CK T1606.003 – *Forge Web Session Cookie*). 3. **Web‑Shell Deployment** – ASPX web shells are written to the compromised server, providing persistent command execution (MITRE ATT&CK T1505.003 – *Server Software Component*). 4. **Credential Harvesting** – After establishing a foothold, attackers request cloud service credentials and deliver additional payloads. - **Detection Findings**: Evidence of exploitation can persist on disk as compiled ASP.NET artifacts (`.compiled` files) in the *Temporary ASP.NET Files* directory. Elastic’s YARA and osquery hunts matched all eight known exploit artifacts with zero false positives on benign controls. - **Geography**: More than 12,390 exploitation attempts originated from 773 unique IPs across 47 countries, targeting honeypot sensors (source: The Hacker News). ### Threat Actor Capabilities - **Persistence**: By planting ASPX web shells and re‑using stolen machine keys, attackers maintain long‑term access even after the original vulnerability is patched. - **Lateral Movement**: Stolen cloud credentials enable movement to other services within the victim environment. - **Defense Evasion**: The forged authentication cookie works on patched servers until the underlying machine key is rotated, allowing attackers to bypass simple patch‑only defenses. ### MITRE ATT&CK Mapping - **T1190 – Exploitation for Client Execution** (initial RCE via crafted request) - **T1606.003 – Forge Web Session Cookie** (machine‑key abuse) - **T1505.003 – Server Software Component** (ASPX web‑shell deployment) - **T1059.005 – Command and Scripting Interpreter: Visual Basic** (common payloads delivered via web shells) ### Open‑Source Hunting Rules Elastic published ES|QL rules to detect the NemesIIS URL pattern and correlated 404/206 responses from the companion iis2bleed exploit (CVE‑2026‑145705). These rules can be leveraged directly in Elastic SIEM or adapted for other platforms.",
       "sources": [
         {
           "title": "CrowdStrike 2026 Technology Threat Landscape Report: China&rsquo;s Ambitions Fuel Attacks",
@@ -4464,6 +4591,11 @@
         {
           "title": "December 2026 Patch Tuesday: 1,314 CVEs Include Four Zero-Days, 105 Critical Vulnerabilities",
           "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-december-2026/",
+          "source": "CrowdStrike Blog"
+        },
+        {
+          "title": "New Details Emerge on VAPOR PANDA&rsquo;s Ongoing Global ARTEX Campaign",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
           "source": "CrowdStrike Blog"
         },
         {
@@ -8647,6 +8779,11 @@
           "source": "Recorded Future"
         },
         {
+          "title": "NemesIIS RCE (CVE-2026-142748) Exploited in IIS and ASP.NET: Everything You Need to Know",
+          "url": "https://socradar.io/blog/nemesiis-iis-aspnet-rce-cve-2026-142748-patched/",
+          "source": "SOCRadar"
+        },
+        {
           "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
           "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
           "source": "BleepingComputer"
@@ -8690,6 +8827,260 @@
           "title": "NemesIIS: Critical Unauthenticated Vulnerability in Microsoft IIS ASP.NET Actively Exploited",
           "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
           "source": "Unit 42 (Palo Alto)"
+        },
+        {
+          "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+          "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+          "source": "Cisco Talos"
+        },
+        {
+          "title": "Critical NemesIIS Microsoft flaw now widely exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+          "source": "BleepingComputer"
+        },
+        {
+          "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+          "source": "BleepingComputer"
+        },
+        {
+          "title": "Operation Kleptoparasite: 1.35M Cards Stolen From a Checker",
+          "url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "Cisco Secure Email Gateway CVE-2026-131530 Exploited for Root",
+          "url": "https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "IIS2Bleed (CVE-2026-145705) Leaks IIS machineKeys, Opens Path to RCE",
+          "url": "https://socradar.io/blog/iis2bleed-cve-2026-145705-http-sys-iis-machinekey-leak/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "Contracon Ransomware Exposed: Affiliate Server Reveals Ties to The Gentlemen and Krybit",
+          "url": "https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "Malicious Customer Complaints Deliver a New RMM Tool and PureHVNC RAT",
+          "url": "https://feeds.fortinet.com/~/976502435/0/fortinet/blog/threat-research~Malicious-Customer-Complaints-Deliver-a-New-RMM-Tool-and-PureHVNC-RAT",
+          "source": "Fortinet FortiGuard Labs"
+        },
+        {
+          "title": "Critical RCE vulnerability in Microsoft IIS ASP.NET (CVE-2026-142748)",
+          "url": "https://securelist.com/tr/cve-2026-142748-nemesiis/122238/",
+          "source": "Securelist (Kaspersky)"
+        },
+        {
+          "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "ARTEX and Agentic Attacks: What Defenders Must Change",
+          "url": "https://www.sekoia.com/blog/artex-and-the-rise-of-autonomous-attacks-what-i-saw-and-what-we-should-do",
+          "source": "Sekoia.io Blog"
+        },
+        {
+          "title": "Lattice loader uses Deno to deliver RATs to Windows PCs",
+          "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs",
+          "source": "Malwarebytes Labs"
+        },
+        {
+          "title": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories",
+          "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "Planning for the holidays, and your next cybersecurity event",
+          "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
+          "source": "Cisco Talos"
+        },
+        {
+          "title": "Beyond the exploit: Hunting NemesIIS post-exploitation in the wild",
+          "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
+          "source": "Elastic Security Labs"
+        },
+        {
+          "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
+          "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+          "source": "BleepingComputer"
+        }
+      ]
+    },
+    {
+      "slug": "phantompulse-updated-implant",
+      "name": "PHANTOMPULSE",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 16,
+      "cves": [],
+      "malware_families": [
+        "PHANTOMPULSE"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1608.003",
+          "name": "Install Digital Certificate",
+          "tactic": "resource development"
+        },
+        {
+          "id": "T1102",
+          "name": "Web Service",
+          "tactic": "command and control"
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "fddddee32.com",
+          "panel.fefea22134.net"
+        ],
+        "url": [
+          "https://fddddee32.com",
+          "https://panel.fefea22134.net.Decoding",
+          "https://eth.blockscout.com/api/v2/addresses/<wallet>/transactionsBase",
+          "https://base.blockscout.com/api/v2/addresses/<wallet>/transactionsOptimism",
+          "https://optimism.blockscout.com/api/v2/addresses/<wallet>/transactionsThe",
+          "https://fddddee32.com0x5003bee99a8ec49f08758a638b547012586cdf3fc19d051898c7c99ea5f231d828",
+          "https://sergifdhs.com0x371423aa899b5a97f88c983a297b5efb458901c640b0cb36b5cee0e16ccb5cfbThe",
+          "https://sergifdhs.comThe"
+        ],
+        "md5": [
+          "eac6b7292ee5745bf5c184bca2f8764e"
+        ],
+        "sha1": [
+          "b18eca22c43a34021d885c63340e81f4d5a6a68e"
+        ],
+        "sha256": [
+          "6c1aa12ef380696cbe120249c81f8693f0ba94158b348de81db6c6ca4a670d9b",
+          "094394f8e27f01e1ce08c1cb098ebf6d4f0b13342a1b04d01feb7c50ea7d0bdf",
+          "371423aa899b5a97f88c983a297b5efb458901c640b0cb36b5cee0e16ccb5cfb",
+          "6dcf6401113111e7b4991efbcbb1735f5abe84a7ea2b866ccda10daf80f86820"
+        ]
+      },
+      "affected_products": [
+        "Microsoft Windows (all supported versions)",
+        "PowerShell"
+      ],
+      "recommendations": [
+        "Monitor outbound DNS and HTTP(S) requests for the fallback domains and block them at the network perimeter.",
+        "Implement detection for anomalous calls to Blockscout APIs (e.g., eth.blockscout.com, base.blockscout.com, optimism.blockscout.com) from endpoints.",
+        "Deploy endpoint detection rules that flag processes creating in‑memory PowerShell run‑spaces without a corresponding `powershell.exe` process.",
+        "Enforce strict PowerShell logging (module, script block, and transcription) and forward logs to a SIEM for correlation with blockchain‑related activity.",
+        "Consider threat‑intel feeds that track wallet addresses used by PHANTOMPULSE and add them to a watchlist for transaction monitoring.",
+        "Apply application control policies to prevent unauthorized DLL loading from unknown locations."
+      ],
+      "first_seen": "2026-12-11T02:21:16.962848+00:00",
+      "last_updated": "2026-12-11T02:21:16.962857+00:00",
+      "summary": "PHANTOMPULSE is a blockchain‑enabled malware family that retrieves its command‑and‑control (C2) URL from Ethereum, Base, and Optimism transactions. The latest variant adds a persistent PowerShell run‑space inside the host process, hides powershell.exe from the process tree, and uses a 32‑byte secret combined with the wallet address to decode C2 data, rendering previous sink‑hole defenses ineffective.",
+      "analysis": "### Overview PHANTOMPULSE continues to evolve its blockchain‑based C2 mechanism. The implant is configured with a wallet address (e.g., `0xB18ECA22C43a34021d885c63340e81f4d5a6a68e`) and a 32‑byte secret (`6c1aa12ef380696cbe120249c81f8693f0ba94158b348de81db6c6ca4a670d9b`). It queries Blockscout APIs for Ethereum, Base, and Optimism to pull recent transactions for that wallet. A 16‑byte nonce from the transaction input and the secret are used to derive a decoding key that reveals the C2 URL embedded in the transaction data. ### New PowerShell Capability The updated implant bundles a helper DLL that creates an in‑process PowerShell run‑space. Because the PowerShell engine runs inside the malicious host, `powershell.exe` never appears in the process tree, evading many traditional detections. Output from the PowerShell commands is written to disk, providing persistence across reboots. ### C2 Resolution Changes Earlier versions relied on a fixed `0x580c` prefix in the transaction data, which allowed researchers to sink‑hole the address. The new resolver validates that the transaction sender matches the configured wallet, removing that simple mitigation. The fallback URL is now hard‑coded as `https://fddddee32.com` (previously `https://panel.fefea22134.net`). ### Infrastructure Observations Elastic’s tracking noted short‑lived management dashboards that appear to serve as operator interfaces, though their exact function remains unconfirmed. ### Impact The combination of blockchain C2, encrypted payload delivery, and stealthy PowerShell execution makes PHANTOMPULSE a sophisticated threat capable of long‑term persistence and evasion on Windows hosts.",
+      "sources": [
+        {
+          "title": "PHANTOMPULSE revisited: a new resolver and persistent PowerShell",
+          "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
+          "source": "Elastic Security Labs"
+        }
+      ]
+    },
+    {
+      "slug": "opencode-ai-malware-campaign",
+      "name": "ClickFix OpenCode AI Campaign",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 1,
+      "cves": [],
+      "malware_families": [
+        "OpenCode"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1204.002",
+          "name": "Malicious File",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1129",
+          "name": "Shared Modules",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1053.005",
+          "name": "Scheduled Task",
+          "tactic": "execution, persistence, privilege escalation"
+        },
+        {
+          "id": "T1071.004",
+          "name": "DNS",
+          "tactic": "command and control"
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Web Browsers",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactic": "collection"
+        },
+        {
+          "id": "T1567.001",
+          "name": "Exfiltration to Code Repository",
+          "tactic": "exfiltration"
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "wln.ink"
+        ]
+      },
+      "affected_products": [
+        "Google Chrome",
+        "Microsoft Edge",
+        "Brave Browser",
+        "Opera Browser",
+        "Windows (PowerShell)",
+        "OpenCode AI coding agent"
+      ],
+      "recommendations": [
+        "Block execution of unknown PowerShell commands and scripts, especially those launched from the Run dialog.",
+        "Restrict installation of browser extensions to approved sources; enforce enterprise‑wide whitelisting for Chrome/Edge extensions.",
+        "Monitor for creation of scheduled tasks that execute PowerShell installers or scripts on an hourly basis.",
+        "Detect and alert on outbound WebSocket connections to suspicious or newly‑registered domains.",
+        "Implement endpoint detection rules for the OpenCode AI binary and for the specific installer scripts (`i.ps1`, `run-ai.ps1`).",
+        "Educate users about fake CAPTCHA/social‑engineering prompts that request copy‑and‑paste of commands.",
+        "Enable logging of browser cookie store access and flag anomalous reads of Chrome/Edge cookie databases.",
+        "Deploy network‑level DNS filtering to block the `wln.ink` domain and any associated GitHub repositories serving the malicious extension."
+      ],
+      "first_seen": "2026-12-11T02:16:16.238616+00:00",
+      "last_updated": "2026-12-11T02:16:16.238627+00:00",
+      "summary": "A new ClickFix‑style campaign leverages a fake reCAPTCHA to trick cryptocurrency users into executing a PowerShell command that installs a malicious PDF‑viewer browser extension and a task runner that drives Microsoft’s OpenCode AI coding agent. The extension harvests cookies, browsing history, screenshots, and injects attacker‑controlled JavaScript, while the AI agent periodically receives malicious prompts for data collection and exfiltration. The infection persists via an hourly scheduled task that re‑installs the components, giving the adversary continuous access to the victim’s browser environment.",
+      "analysis": "### Attack Flow 1. **Initial Vector – Fake reCAPTCHA**: Victims are lured to a landing page on the domain `wln.ink` that displays a counterfeit reCAPTCHA. The page instructs users to copy a PowerShell command into the Windows Run dialog (T1204.002 – User Execution). 2. **PowerShell Installer**: The command launches `i.ps1`, hosted on the same domain, which installs a malicious browser extension masquerading as a \"PDF Viewer\" (extension ID `kklpcoclpjjfiboodbmcpogicnanoopp`) for Chromium‑based browsers (Chrome, Edge, Brave, Opera) and drops a PowerShell task runner (T1059.001 – PowerShell). 3. **Browser Extension Capabilities**: The extension collects up to 5,000 browsing‑history entries, cookies, screenshots, and form data. It can inject attacker‑supplied JavaScript into any visited page and communicates with the threat‑actor server over a WebSocket channel (T1071.004 – WebSockets) for remote command execution. 4. **Scheduled Task Persistence**: A Windows scheduled task is created to re‑run the installer hourly, ensuring the malicious components are refreshed and the AI task runner remains active (T1053.005 – Scheduled Task). 5. **OpenCode AI Agent Abuse**: The task runner launches a second script `run‑ai.ps1` that fetches JSON prompts from the C2 server and feeds them to the locally installed OpenCode AI coding agent. If the C2 is unreachable, a fallback prompt (`prompt‑default.json`) is used, which requests system information, Chrome/Edge cookie databases, and then stages the data into a ZIP archive for upload (T1567.001 – Exfiltration Over Web Services). 6. **Data Exfiltration**: Collected data is transmitted back to the attacker via the same WebSocket channel, completing the theft of credentials and browsing artifacts. ### Technical Highlights - **Persistence**: Hourly scheduled task that re‑installs the extension and task runner. - **Command & Control**: WebSocket communication with the attacker‑controlled domain. - **Credential Access**: Harvesting of browser cookie stores (T1555.003 – Credentials In Browser Stores). - **Surveillance**: Screen capture (T1113) and browsing‑history collection. - **Abuse of Legitimate Tool**: OpenCode AI, a legitimate coding assistant, is repurposed to execute attacker‑controlled prompts on the compromised host. The campaign has not been linked to a known threat‑actor group, but its use of sophisticated social engineering, scheduled‑task persistence, and AI‑driven automation makes it a high‑risk threat to cryptocurrency‑focused users and any organization where employees browse the web using Chromium‑based browsers.",
+      "sources": [
+        {
+          "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+          "source": "The Hacker News"
         }
       ]
     },
@@ -16865,101 +17256,6 @@
           "title": "StyleSmuggler: Unpatched Magento and Adobe Commerce Zero-Day Exploited",
           "url": "https://socradar.io/blog/stylesmuggler-magento-adobe-commerce-0day/",
           "source": "SOCRadar"
-        }
-      ]
-    },
-    {
-      "slug": "revstealer-infostealer",
-      "name": "REVSTEALER",
-      "category": "malware",
-      "severity": "high",
-      "confidence": 1.0,
-      "faithfulness": 1.0,
-      "source_count": 1,
-      "ioc_count": 21,
-      "cves": [],
-      "malware_families": [
-        "REVSTEALER"
-      ],
-      "threat_actors": [],
-      "ttps": [
-        {
-          "id": "T1555.003",
-          "name": "Credentials from Web Browsers",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1027.003",
-          "name": "Steganography",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1497.001",
-          "name": "System Checks",
-          "tactic": "stealth, discovery"
-        },
-        {
-          "id": "T1622",
-          "name": "Debugger Evasion",
-          "tactic": "stealth, discovery"
-        },
-        {
-          "id": "T1566.002",
-          "name": "Spearphishing Link",
-          "tactic": "initial access"
-        }
-      ],
-      "iocs": {
-        "domain": [
-          "elitecheatsx.live",
-          "resight-cheats.net"
-        ],
-        "sha1": [
-          "7e4126adfe6679b3613f629cd49162fb08fc53bd",
-          "0ec6a6d31b36271ebd06450ea98c84eba8a191d5",
-          "49ce5712164755ed212209bc71539bbc6fcff541",
-          "98ff8e7cdc13ae46b83b7590b986f25f1560df03",
-          "0cf1ec8b9551103de729c3b02d77221da9d81acc",
-          "0e04c59f31e382d2b8a1637f4b9a5f04165ec48d",
-          "c4ec9b7be1c2a0b39eca678673dcb9164ca5df53"
-        ],
-        "sha256": [
-          "8b33e0f32c42a317e3d9cd67d5a6dc68e91a6cf9dd44742162858e7d83cf2073",
-          "f07666ac22dfa1a361b8a8576baf69eadaf15431db9f3c34e93334d8d2f8d691",
-          "bd97d5cab2d09b001d1b9e08890bce1a2b2cf8542a4b31c86b2def59328cafb2",
-          "5c30efd5b9ff75023c3813705f5c47feccc496f439b24b3e572db4c3b08dffe3",
-          "1617552169df805405b1bb70f742d6eac5af342f31c6e39ff6b9613bd2392354",
-          "83f5b4ca629681abab2b9680472a304572a8c91b4a8ccc1189fbf58c6186db09",
-          "4c897108e8e793d6904110928c996815c302d6975c9bc61162149e855a963d50",
-          "adc4aa652965396b52e79435ca54987ae9eb21bf5e67de5e9461b09655165ee4",
-          "14b2ac356ed75d10ef40bbaaa48e7dd9fff7de9719c2a43ad123fe843dd4e4e2",
-          "7c08cf409194056a8517865e5d3433d1499bb8262263b55b49b8b07d9d182fcb",
-          "13d7237d7289e67c2d806a65d52580b453ce4987acbe2c4c4d04833f55ebccfa",
-          "c66d2b77b9e85c53391891212413ad9a99eb66f4b11c6a431e78884a5b2651e5"
-        ]
-      },
-      "affected_products": [
-        "Web browsers (e.g., Chrome, Edge, Firefox)",
-        "VPN and chat applications",
-        "Password managers",
-        "Gaming platforms (e.g., Steam, Epic Games Store)"
-      ],
-      "recommendations": [
-        "Block access to the malicious domains elitecheatsx.live and resight-cheats.net at the DNS and proxy layers.",
-        "Implement endpoint detection rules for VMProtect‑packed binaries and monitor for the characteristic sandbox‑scoring checks.",
-        "Deploy credential‑theft detection (e.g., monitoring browser password stores, VPN/chat app credential files) and alert on anomalous exfiltration patterns.",
-        "Educate users, especially gamers, about the risks of downloading cheats from unverified YouTube channels and the prevalence of AI‑generated lure videos.",
-        "Monitor blockchain activity for EtherHiding patterns that may indicate dead‑drop usage and correlate with outbound traffic to known Polygon nodes."
-      ],
-      "first_seen": "2026-09-13T09:10:44.410114+00:00",
-      "last_updated": "2026-09-13T09:10:44.410122+00:00",
-      "summary": "REVSTEALER is an emerging infostealer that has rapidly increased its distribution volume, targeting credentials from browsers, VPN/chat applications, password managers, and gaming platforms. It is delivered via social‑engineering campaigns that hijack popular gaming‑related YouTube channels and promote fake cheat downloads, directing victims to malicious domains such as elitecheatsx.live and resight-cheats.net. The malware employs VMProtect packing, sandbox‑scoring anti‑analysis checks, and a Polygon blockchain‑based dead‑drop for resilient command‑and‑control.",
-      "analysis": "### Overview REVSTEALER (reference ID REF2859) is a credential‑stealing malware family that has been observed in roughly 4,700 samples on VirusTotal over the past year. The threat actor behind it appears to be a professional developer who tailors builds for multiple lure themes, ranging from gaming cheat sites to impersonations of legitimate software such as Slack, qBittorrent, Steel Series GG, and Blender. ### Distribution Vector The primary infection chain leverages **social‑engineering** aimed at gamers. Threat actors compromise established YouTube channels, post short AI‑generated videos showcasing “free cheats” or “mod menus,” and embed links to malicious domains **elitecheatsx.live** and **resight-cheats.net**. Additional campaigns use deceptive file names and metadata that mimic well‑known applications to broaden reach. ### Core Capabilities - **Credential Harvesting** – Extracts saved passwords and cookies from browsers, VPN and chat applications, password managers, and gaming platforms (e.g., Steam, Epic Games). - **Anti‑Analysis** – Implements a weighted sandbox‑scoring system to detect analysis environments and includes an ABE debugger‑based bypass. - **Obfuscation** – Most samples are packed with **VMProtect**; however, the payload can be recovered via memory dumping. - **Command & Control Resilience** – Utilizes an **EtherHiding** mechanism that stores C2 information on the Polygon blockchain, enabling rapid dead‑drop swapping. - **Modular Architecture** – Deploys four distinct modules (not previously documented) that handle data collection, exfiltration, persistence, and self‑defense. ### Infrastructure The observed infrastructure is minimal but resilient thanks to the blockchain‑based dead‑drop. The two malicious domains serve as initial download points and as anchors for the Polygon dead‑drop. ### Impact Victims lose sensitive authentication data across a wide range of services, with particular monetary impact for compromised gaming accounts that are often sold on underground markets.",
-      "sources": [
-        {
-          "title": "REVSTEALER ramps up: analysis of up-and-coming infostealer",
-          "url": "https://www.elastic.co/security-labs/threat-command/revstealer-credential-harvesting-infostealer",
-          "source": "Elastic Security Labs"
         }
       ]
     },

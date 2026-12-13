@@ -1,7 +1,90 @@
 {
-  "generated_at": "2026-12-12T02:40:11.614829+00:00",
+  "generated_at": "2026-12-13T00:56:21.068172+00:00",
   "count": 373,
   "reports": [
+    {
+      "slug": "walletlink-chrome-extension-fraud",
+      "name": "WalletLink",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 0.95,
+      "source_count": 2,
+      "ioc_count": 1,
+      "cves": [],
+      "malware_families": [
+        "WalletLink"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1546.015",
+          "name": "Component Object Model Hijacking",
+          "tactic": "privilege escalation, persistence"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1185",
+          "name": "Browser Session Hijacking",
+          "tactic": "collection"
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactic": "impact"
+        },
+        {
+          "id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "tactic": "initial access"
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "1a2d3bfcf63ebe6cd09484272fed35cf8f3eac2ddccd69a840cb016ebba1df02"
+        ]
+      },
+      "affected_products": [
+        "Google Chrome",
+        "Microsoft Edge",
+        "Windows 10",
+        "Windows 11"
+      ],
+      "recommendations": [
+        "Block installation of Chrome/Edge extensions via enterprise policy unless explicitly authorized.",
+        "Monitor for PowerShell processes that modify Chrome policy registry keys or create extension entries.",
+        "Detect and alert on the creation of native‑messaging host entries linked to unknown executables.",
+        "Implement strict email attachment scanning to detect double‑extension scripts such as *.pfd.js.",
+        "Enforce multi‑factor authentication that cannot be intercepted by browser overlays (e.g., hardware tokens).",
+        "Deploy browser isolation or secure web gateways to reduce exposure to malicious extensions.",
+        "Educate users to verify payee details on banking sites and to avoid opening unexpected invoice attachments."
+      ],
+      "first_seen": "2026-12-13T00:52:33.452181+00:00",
+      "last_updated": "2026-12-13T00:54:48.967257+00:00",
+      "summary": "WalletLink is a fraud kit delivered via a malicious Chrome (or Edge) extension that hijacks online banking sessions on Windows machines. The extension modifies transaction details, steals credentials, and can bypass multi‑factor authentication, all while keeping the victim unaware. Distribution relies on phishing attachments and policy abuse to install the extension without user interaction.",
+      "analysis": "### Overview WalletLink operates as a man‑in‑the‑browser (MiTB) tool. Once installed, the extension reads and rewrites the victim’s view of banking websites, swapping the payee account number and, in some cases, increasing the transfer amount. The victim sees the original details, while the bank receives the attacker‑controlled information. ### Delivery Mechanisms 1. **Phishing attachment** – An email with a double‑extension file (e.g., `invoice.pfd.js`). Opening the file launches a hidden PowerShell process that modifies Chrome’s enterprise policy settings, making the extension appear admin‑approved. 2. **Fake verification page** – A web page that prompts the user to press **Win+R** and paste a pre‑copied command, which again runs PowerShell to install the extension and approve the Chrome prompt via simulated input. Both methods avoid the Chrome Web Store, leveraging Chrome’s native‑messaging feature to communicate with a helper program on Windows, allowing the attacker to execute arbitrary commands. ### Capabilities - **Browser manipulation** – Reads user activity, injects site‑specific modules, and rewrites HTML to hide fraudulent transfers. - **Credential theft** – Exfiltrates cookies, OAuth tokens, and login credentials. - **Native messaging** – Executes PowerShell commands on the host system, providing a foothold beyond the browser. - **Live operator control** – Opens a persistent channel for a human operator to steer the session, display fake overlay screens for MFA codes, and block receipt/PDF downloads. - **Target scope** – Currently identified against 14 banking applications in Italy and Germany, covering both personal and business accounts. ### Technical Indicators The extension names follow the pattern `Cloud<random_string>`. Installation modifies Chrome’s policy registry keys to mark the extension as enterprise‑installed. PowerShell scripts are used to perform these changes. ### Impact By altering transaction details without alerting the user, WalletLink enables direct financial theft and circumvents traditional fraud detection that relies on user‑visible receipts. The use of native messaging and PowerShell also expands the attack surface to the underlying operating system.",
+      "sources": [
+        {
+          "title": "Malicious Chrome extension secretly redirects your bank transfer",
+          "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
+          "source": "Malwarebytes Labs"
+        },
+        {
+          "title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
+          "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
     {
       "slug": "miasma-supply-chain-attack",
       "name": "NemesIIS exploitation campaign",
@@ -9,7 +92,7 @@
       "severity": "high",
       "confidence": 1.0,
       "faithfulness": 0.9,
-      "source_count": 891,
+      "source_count": 898,
       "ioc_count": 1324,
       "cves": [
         "CVE-2026-45321",
@@ -1779,7 +1862,10 @@
         "FrostyStash",
         "K1MORPHER",
         "ShadowWraith",
-        "credential stealer"
+        "credential stealer",
+        "Perseus",
+        "PromptSpy",
+        "RemControl"
       ],
       "threat_actors": [
         "Famous Chollima",
@@ -2362,7 +2448,8 @@
         "Storm-2562",
         "UNC6851",
         "Secret Blizzard",
-        "Storm-2453"
+        "Storm-2453",
+        "Group-IB"
       ],
       "ttps": [
         {
@@ -3738,7 +3825,7 @@
         "Leverage behavior‑based detection rules (e.g., Rapid7’s webshell detections) to catch post‑exploitation activity even for zero‑day exploits."
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-12T02:12:13.186157+00:00",
+      "last_updated": "2026-12-13T00:54:01.616830+00:00",
       "summary": "Microsoft observed rapid, mass exploitation of a critical ASP.NET remote code execution flaw (CVE-2026-142748, dubbed NemesIIS) and a concurrent IIS zero‑day (CVE-2026-105519). Within hours of public proof‑of‑concept release, threat actors deployed webshells across dozens of U.S. government and private‑sector networks, achieving SYSTEM‑level execution on many hosts. Immediate patching and active detection are essential.",
       "analysis": "### Vulnerabilities - **CVE-2026-142748 (NemesIIS)** – An unauthenticated RCE in the ASP.NET runtime compilation pipeline of the .NET Framework (CVSS 9.8). Microsoft released a patch on 8 Dec 2026. The flaw is being exploited at scale, with attackers uploading webshells to compromised IIS servers. - **CVE-2026-105519** – A path‑equivalence weakness in IIS that bypasses Forms‑authentication restrictions and can lead to RCE (CVSS 8.1). An out‑of‑band update was issued on 10 Dec 2026 after the NemesIIS campaign was discovered. ### Exploitation Flow 1. **Automated scanning & exploitation** – Threat actors use an Agentic Offensive Framework (ARTEX) to locate vulnerable ASP.NET/IIS endpoints and launch the exploit without authentication. 2. **Webshell deployment** – Post‑exploitation detections (Rapid7) show immediate creation of webshells that enable command execution, user enumeration, and further reconnaissance. 3. **Privilege escalation** – Operators recorded SYSTEM‑level execution on 25 hosts using known Windows privilege‑escalation tools (PrintSpoofer, EfsPotato, PrintNotifyPotato). 4. **Persistence & lateral movement** – Webshells are used to run CMD/PowerShell commands, enumerate the environment, and download additional payloads. ### Impact - **Scope** – Logs from attacker infrastructure show active webshells on 83 hosts across 65 organizations, 44 of which are local governments, 10 state bodies, 10 federal agencies, and one foreign ministry. - **Speed** – Exploitation began within hours of the PoC commit (09 Dec 2026 07:58 UTC) and was observed in the wild the same day. - **Detection** – Microsoft Defender and Rapid7’s behavior‑based detections flagged webshell activity (e.g., `Webshell - IIS Spawns CMD`, `Webshell - Commands Launched by Webserver`) without needing CVE‑specific signatures. ### Mitigation Status - Patches for both CVEs are publicly available (Dec 8 and Dec 10 2026). CISA added NemesIIS to its KEV catalog and gave federal agencies a deadline of 13 Dec 2026 to remediate CVE‑2026‑105519. - Microsoft recommends immediate deployment of the patches, network‑level blocking of inbound traffic to development servers, and enabling Defender for Identity/Endpoint detections for webshell activity.",
       "sources": [
@@ -8013,6 +8100,11 @@
           "source": "Recorded Future"
         },
         {
+          "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+          "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+          "source": "Krebs on Security"
+        },
+        {
           "title": "NemesIIS RCE (CVE-2026-142748) Exploited in IIS and ASP.NET: Everything You Need to Know",
           "url": "https://socradar.io/blog/nemesiis-iis-aspnet-rce-cve-2026-142748-patched/",
           "source": "SOCRadar"
@@ -8163,6 +8255,11 @@
           "source": "BleepingComputer"
         },
         {
+          "title": "GitHub says hackers breached 4,300 internal repos in May incident",
+          "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+          "source": "BleepingComputer"
+        },
+        {
           "title": "CVE-2026-105519: Microsoft Patches Exploited IIS Zero-Day",
           "url": "https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/",
           "source": "SOCRadar"
@@ -8196,6 +8293,31 @@
           "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
           "source": "Microsoft Security Blog"
+        },
+        {
+          "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+          "source": "Microsoft Security Blog"
+        },
+        {
+          "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+          "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+          "source": "BleepingComputer"
+        },
+        {
+          "title": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
+          "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+          "source": "SOCRadar"
         }
       ]
     },
@@ -27132,829 +27254,6 @@
         {
           "title": "SCMBANKER Malware Uses ClickFix Lures to Target Mexican Banking Users",
           "url": "https://thehackernews.com/2026/07/scmbanker-malware-uses-clickfix-lures.html",
-          "source": "The Hacker News"
-        }
-      ]
-    },
-    {
-      "slug": "uat-7810-orb-network-expansion",
-      "name": "UAT-7810",
-      "category": "malware",
-      "severity": "high",
-      "confidence": 0.95,
-      "faithfulness": 0.8,
-      "source_count": 3,
-      "ioc_count": 95,
-      "cves": [
-        "CVE-2020-22653",
-        "CVE-2020-22658",
-        "CVE-2023-25717",
-        "CVE-2025-2492"
-      ],
-      "malware_families": [
-        "DOGLEASH",
-        "JARLEASH",
-        "LEASHTEST",
-        "LONGLEASH",
-        "SHORTLEASH"
-      ],
-      "threat_actors": [
-        "UAT-5918",
-        "UAT-7810"
-      ],
-      "ttps": [
-        {
-          "id": "T1059.001",
-          "name": "PowerShell",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1210",
-          "name": "Exploitation of Remote Services",
-          "tactic": "lateral movement"
-        },
-        {
-          "id": "T1212",
-          "name": "Exploitation for Credential Access",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1213",
-          "name": "Data from Information Repositories",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1216",
-          "name": "System Script Proxy Execution",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1217",
-          "name": "Browser Information Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1218",
-          "name": "System Binary Proxy Execution",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1219",
-          "name": "Remote Access Tools",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1220",
-          "name": "XSL Script Processing",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1221",
-          "name": "Template Injection",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1222",
-          "name": "File and Directory Permissions Modification",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1480",
-          "name": "Execution Guardrails",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1482",
-          "name": "Domain Trust Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1484",
-          "name": "Domain or Tenant Policy Modification",
-          "tactic": "defense impairment, privilege escalation"
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1486",
-          "name": "Data Encrypted for Impact",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1489",
-          "name": "Service Stop",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1490",
-          "name": "Inhibit System Recovery",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1491",
-          "name": "Defacement",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1495",
-          "name": "Firmware Corruption",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1496",
-          "name": "Resource Hijacking",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1497",
-          "name": "Virtualization/Sandbox Evasion",
-          "tactic": "stealth, discovery"
-        },
-        {
-          "id": "T1498",
-          "name": "Network Denial of Service",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1499",
-          "name": "Endpoint Denial of Service",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1505",
-          "name": "Server Software Component",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1518",
-          "name": "Software Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1525",
-          "name": "Implant Internal Image",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1526",
-          "name": "Cloud Service Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1529",
-          "name": "System Shutdown/Reboot",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1530",
-          "name": "Data from Cloud Storage",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1531",
-          "name": "Account Access Removal",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1534",
-          "name": "Internal Spearphishing",
-          "tactic": "lateral movement"
-        },
-        {
-          "id": "T1535",
-          "name": "Unused/Unsupported Cloud Regions",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1537",
-          "name": "Transfer Data to Cloud Account",
-          "tactic": "exfiltration"
-        },
-        {
-          "id": "T1538",
-          "name": "Cloud Service Dashboard",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1539",
-          "name": "Steal Web Session Cookie",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1542",
-          "name": "Pre-OS Boot",
-          "tactic": "stealth, persistence"
-        },
-        {
-          "id": "T1543",
-          "name": "Create or Modify System Process",
-          "tactic": "persistence, privilege escalation"
-        },
-        {
-          "id": "T1546",
-          "name": "Event Triggered Execution",
-          "tactic": "privilege escalation, persistence"
-        },
-        {
-          "id": "T1547",
-          "name": "Boot or Logon Autostart Execution",
-          "tactic": "persistence, privilege escalation"
-        },
-        {
-          "id": "T1548",
-          "name": "Abuse Elevation Control Mechanism",
-          "tactic": "privilege escalation"
-        },
-        {
-          "id": "T1550",
-          "name": "Use Alternate Authentication Material",
-          "tactic": "lateral movement"
-        },
-        {
-          "id": "T1552",
-          "name": "Unsecured Credentials",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1553",
-          "name": "Subvert Trust Controls",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1554",
-          "name": "Compromise Host Software Binary",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1555",
-          "name": "Credentials from Password Stores",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1556",
-          "name": "Modify Authentication Process",
-          "tactic": "defense impairment, persistence, credential access"
-        },
-        {
-          "id": "T1557",
-          "name": "Adversary-in-the-Middle",
-          "tactic": "credential access, collection"
-        },
-        {
-          "id": "T1558",
-          "name": "Steal or Forge Kerberos Tickets",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1559",
-          "name": "Inter-Process Communication",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1560",
-          "name": "Archive Collected Data",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1561",
-          "name": "Disk Wipe",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1563",
-          "name": "Remote Service Session Hijacking",
-          "tactic": "lateral movement"
-        },
-        {
-          "id": "T1564",
-          "name": "Hide Artifacts",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1565",
-          "name": "Data Manipulation",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1566",
-          "name": "Phishing",
-          "tactic": "initial access"
-        },
-        {
-          "id": "T1567",
-          "name": "Exfiltration Over Web Service",
-          "tactic": "exfiltration"
-        },
-        {
-          "id": "T1568",
-          "name": "Dynamic Resolution",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1569",
-          "name": "System Services",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1570",
-          "name": "Lateral Tool Transfer",
-          "tactic": "lateral movement"
-        },
-        {
-          "id": "T1571",
-          "name": "Non-Standard Port",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1572",
-          "name": "Protocol Tunneling",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1573",
-          "name": "Encrypted Channel",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1574",
-          "name": "Hijack Execution Flow",
-          "tactic": "stealth, execution"
-        },
-        {
-          "id": "T1578",
-          "name": "Modify Cloud Compute Infrastructure",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1580",
-          "name": "Cloud Infrastructure Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1583",
-          "name": "Acquire Infrastructure",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1584",
-          "name": "Compromise Infrastructure",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1585",
-          "name": "Establish Accounts",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1586",
-          "name": "Compromise Accounts",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1587",
-          "name": "Develop Capabilities",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1588",
-          "name": "Obtain Capabilities",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1589",
-          "name": "Gather Victim Identity Information",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1590",
-          "name": "Gather Victim Network Information",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1591",
-          "name": "Gather Victim Org Information",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1592",
-          "name": "Gather Victim Host Information",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1593",
-          "name": "Search Open Websites/Domains",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1594",
-          "name": "Search Victim-Owned Websites",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1595",
-          "name": "Active Scanning",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1596",
-          "name": "Search Open Technical Databases",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1597",
-          "name": "Search Closed Sources",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1598",
-          "name": "Phishing for Information",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1599",
-          "name": "Network Boundary Bridging",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1600",
-          "name": "Weaken Encryption",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1601",
-          "name": "Modify System Image",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1602",
-          "name": "Data from Configuration Repository",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1606",
-          "name": "Forge Web Credentials",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1608",
-          "name": "Stage Capabilities",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1609",
-          "name": "Container Administration Command",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1610",
-          "name": "Deploy Container",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1611",
-          "name": "Escape to Host",
-          "tactic": "privilege escalation"
-        },
-        {
-          "id": "T1612",
-          "name": "Build Image on Host",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1613",
-          "name": "Container and Resource Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1614",
-          "name": "System Location Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1615",
-          "name": "Group Policy Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1619",
-          "name": "Cloud Storage Object Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1620",
-          "name": "Reflective Code Loading",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1621",
-          "name": "Multi-Factor Authentication Request Generation",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1622",
-          "name": "Debugger Evasion",
-          "tactic": "stealth, discovery"
-        },
-        {
-          "id": "T1647",
-          "name": "Plist File Modification",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1648",
-          "name": "Serverless Execution",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1649",
-          "name": "Steal or Forge Authentication Certificates",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1650",
-          "name": "Acquire Access",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1651",
-          "name": "Cloud Administration Command",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1652",
-          "name": "Device Driver Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1653",
-          "name": "Power Settings",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1654",
-          "name": "Log Enumeration",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1657",
-          "name": "Financial Theft",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1659",
-          "name": "Content Injection",
-          "tactic": "initial access, command and control"
-        },
-        {
-          "id": "T1665",
-          "name": "Hide Infrastructure",
-          "tactic": "command and control"
-        },
-        {
-          "id": "T1666",
-          "name": "Modify Cloud Resource Hierarchy",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1667",
-          "name": "Email Bombing",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1668",
-          "name": "Exclusive Control",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1669",
-          "name": "Wi-Fi Networks",
-          "tactic": "initial access"
-        },
-        {
-          "id": "T1671",
-          "name": "Cloud Application Integration",
-          "tactic": "persistence"
-        },
-        {
-          "id": "T1673",
-          "name": "Virtual Machine Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1674",
-          "name": "Input Injection",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1675",
-          "name": "ESXi Administration Command",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1677",
-          "name": "Poisoned Pipeline Execution",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1678",
-          "name": "Delay Execution",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1679",
-          "name": "Selective Exclusion",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1680",
-          "name": "Local Storage Discovery",
-          "tactic": "discovery"
-        },
-        {
-          "id": "T1681",
-          "name": "Search Threat Vendor Data",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1682",
-          "name": "Query Public AI Services",
-          "tactic": "reconnaissance"
-        },
-        {
-          "id": "T1683",
-          "name": "Generate Content",
-          "tactic": "resource development"
-        },
-        {
-          "id": "T1684",
-          "name": "Social Engineering",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1685",
-          "name": "Disable or Modify Tools",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1686",
-          "name": "Disable or Modify System Firewall",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1687",
-          "name": "Exploitation for Defense Impairment",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1688",
-          "name": "Safe Mode Boot",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1689",
-          "name": "Downgrade Attack",
-          "tactic": "defense impairment"
-        },
-        {
-          "id": "T1690",
-          "name": "Prevent Command History Logging",
-          "tactic": "defense impairment"
-        }
-      ],
-      "iocs": {
-        "url": [
-          "http://217.15.160.247:8088",
-          "http://217.15.160.247:2222",
-          "http://217.15.160.247:99",
-          "http://194.233.92.26:8088",
-          "http://194.233.92.26:2222",
-          "http://217.15.164.147:99",
-          "http://217.15.164.147:8088",
-          "http://217.15.164.147:2222",
-          "http://95.182.100.231:2222",
-          "http://194.233.92.26217.15.160.247217.15.164.147",
-          "http://217.15.164.147",
-          "http://194.233.92.26",
-          "http://95.182.100.231",
-          "http://217.15.160.247"
-        ],
-        "ipv4": [
-          "217.15.164.147",
-          "194.233.92.26",
-          "95.182.100.231",
-          "217.15.160.247"
-        ],
-        "sha256": [
-          "c2ab9adaba93ff094b8f3fc37d906014d870582039d276b7bd03e6fd583d8a15",
-          "1b5649b479fd625de5c8120873644b5eb669cc89cd504582c18e0ae350fd8823",
-          "755fcee1337a252203002ecfdf673a08cfadeda8d738bef2d518a08e0626aa4f",
-          "e799d72929d7ccc7f6b6109742b8cc482838303207efc989543b6e1ca6d16e9c",
-          "3b89d183eb014e29d9d0d4e45fc2b784a7fcfcf31dd48fd3bde30f8d956383d1",
-          "324d95024fc8da5c92b5a1f4825aed5a2a91c9ca8fb6aa52abb332a4c9cf4257",
-          "bafba443170e54ef7fd431ce7f1b5e202719f3fd022e4ef70788904f574d2cdf",
-          "604b53f87d6c070bf387e80c70a6df8d272fa3fc143148d41f13e59d52ab1f13",
-          "c92541f273eeb576d39235d0a5c6f18f2574b132a1022598edfa38065783ab98",
-          "29c7fccc6ef8cbfe4da9a169c7c74bacaea1fb515a1fddef91ab1b1522f76e4c",
-          "425bf771c8c9f740b1ae9803dcb4fd45af4d6a6f171fcc72fc7d511095ca82ce",
-          "ac8eae94d27122f4751bc96d9ea52d30000b7ca37569a2291b2710824ca3396f",
-          "dc4f25b2247cfdd6fc96848db30a178baa4419a4c854e86e315b465836102d14",
-          "3878dd5c8eba1e5b53ab2e07e7b5482e95a3fd3e98268bcd7861318bc9902376",
-          "9b9e0e5a1eb469b8d20dc23351e08ff5d5731e1cedce0ddee9bbd00a76217f13",
-          "57bdab2ba4b05ec0338c06632599393d5b14227f31a43fe950ea8fdd47428715",
-          "b8d247fd1fb85d24a17afeec3815906dfbcdc5359647910b4a153900ec999a0f",
-          "5e225ea2648a8cba0fd94ec7fd8ce5315f5d0cc2922bafc9db3c8c41280e917c",
-          "d5cf7315186a78ab6a7475c338bdf101bc6461930aaa7a012a02cf93f347c207",
-          "dd0fc1a88180fde8367bec7086f99294f36b8332f12994293139ed532d2ebbac",
-          "5c3f190571645c4641dcff2c07a4c3ab9acad06aa9607350a385729d8d6139f1",
-          "323c3a91be60ebc3e06e942bad04899a15911cea23269e43d07829164b2ce5d4",
-          "880425fee707e9f42e0b8d60119ed639b1ad506ea29877d126bdebce379cd229",
-          "e5d2de8ae98579bfb940290f60e59a502b3065345aaf765456387989c0488b20",
-          "2e0e43776e2e1a37d882a1b2ebb7d337ee88950177e43831dae645a367824feb",
-          "b5969636eec376ad6c3ece2202b1722219955638e09b6f96d4cfc0598d3b1890",
-          "1660536f448b8b9f086ce9ea3ce4e9deefc59a76711ea53ee6d8f08fc8c1bb99",
-          "65feba2c971c214e71303ad2e0fbf62b45ebcaa784cbf3d0dab62786cb4c0469",
-          "53ac2b231c23d41234e55b1f7ed89f86234f785adbbe820959655d7b019d7df9",
-          "33c10b77e1da9f0679023d55fb3057879d15609db9c1d46ee5c3ff1240a3d052",
-          "5faea1650cac0f3ffd2dc1fb220182095a46e34158967d37c2a942e85e2ca97b",
-          "62d4ec87ed21f0d15cb769b0b2a5577cab41fc2cdb1e7e796c5bdff09264dd9a",
-          "534a4a5bff2609a2d6e088cb87465c08c2d69c6aaa7d2ffcbcd491274b8505f1",
-          "5eab4c61baa67ae2838a36c2e6ff0476a8f2117b96a7027b830c8cb46ce78efc",
-          "0af4c52a1d13e4132a1843ce7727abcf0ddd4d1ca6a4b17cdf599ec3f355c241",
-          "d4861088161fc72b9922abf933b4ea664a807105ec1eab4a173253aa60bfe6d7",
-          "3d296af7f29c0425655bd1cc0be48fe4aba52ee6760a89e805ca2589f4ef4d77",
-          "f235d2e044c2f7814e6bbcd835b9fd9f10f227dacfb9396185ec2013e7df4db4",
-          "4130f49fa81a699a667cafdbd6d1f6e781edd686c947eb8ae27134f6dc2c43d7",
-          "0a8555a71868749be8c905ed53296ce335af50a9262772b5e154ad3f9c35c2e4",
-          "5dbfa033676b5caacfae902734ce462cd871181eefbe299250ca8ac7e139719e",
-          "20fcba222f74dd68aaeb1f0ad30cdf702a828ee164a182b30d05d600c35b72d9",
-          "912adea5339c73cb4a777a3e9f98bf3cb08da6622c9dd3b4cc9b083cb03d10a2",
-          "03926e3da998f32ad898b640bd15cf145768f9e849e6f18d81350234254c424e",
-          "16971f9706d70ac4925651c7c8719b9d77aff63e4c0a618129efc32c2c46b989",
-          "6917c0f9eafefe42e33e791b75a7e503ff8b081bc10a98449e4076787dfc6c16",
-          "c7c9bfa9ffcd8fb6a2afe656f510c406ddc58ebff48ce1d0fd3fad951b46a36e",
-          "b9fe48bda9a6c8787981a24f8bbc723a6f6aa80cab5fa53481937382f3c6ce85",
-          "f3fbf4481f30fd840f35568746f54be49eb92b2c9ac95597a7760abb171cb54b",
-          "6366d59b573d50fd23ff650923c4a8c1c918518a02d0a56f12c23533c45f439d",
-          "3fcaa3038e365b6ab0b121e2cd319c56b74e37381943a0da0e8dce407087cdb8",
-          "bf70c6f3a8e913f526ec57eeec50e1306f7b34b037915b7a1cf2968cc46acc58",
-          "0352f3e338261d98895df4c7b7a76b296485b2290c72bce56603351d167d0601",
-          "52b871429833e1dee348263844efb531f6a3fcd321f88dc8a876caaee912cedd",
-          "5db2ce9acd50f96d566e8d139f6490abf2bbf7a9293b876eeb4598fd2c37c515",
-          "3169a6dbcce684e2c5a2f166996b58ffa673df6e58b8edf2bdf3e66271c8c69e",
-          "d871d76171504597bbda387689e12e7a5e354c360ff135f4df231cec68c761af",
-          "d1f963b88672f3676a7da1580262ba0d4f367cc57a94b551754c20f77a670c43",
-          "76d9e2a2ff313f5b91cc67aab1127122baee1c3efbae1087e58a25bc5f1eb065",
-          "8c104da0e66ef6384663309aaf8fb49f549f2785d835eec620b265f8aa11d9f0",
-          "c494c878e28284539419612616d964ab9224cbe27e57f42293d91d02d684e3db",
-          "08701ed7975bf4f5688c2724d27ab497764200ad6f4dc53d3cc03b170378ced0",
-          "0a8cae96e25e85c612b0736fe886f9b124ad70ec425bc2ec1a8a4135b25436ba",
-          "8459ff264a2c81c68a34c4ee6bc109d141ad28b96037d34ff112322a4c853739",
-          "68445a37a9943a267a8b2100fba2678353d6ec88844505ccbba659e586c7a105",
-          "29686c933cec1e274467e2dae264625ae6f754824bb7f550bc9c3131f625562c",
-          "d973ad5a80c3d7468a9c392db4166857ed32b5d61cd6755766ba8922156dada3",
-          "f5a57dfae488d9dfe260b32460a1d947fb5af58ceaf2fb0139bc08b4bb79a966",
-          "2ebc1b6cf543e2cb3f22d9a5b54b6676bb71dde98df7532f8791297734e44fdd",
-          "6dbd507ca7cecea861f9cf704b3c5c37f5bd5392886a8c2562088892b7703fa5",
-          "89f0a67bc595ab8bce02c2f95f9292ad06e1868207e809c76bd16f0cab800c06",
-          "d81201d0fc19977e51104438a5b9cba861f4da20cea3ae9183edf16ab11d98f8",
-          "9d52cb4febf3342c34dcc8198dcaf453458be3699ab47dc08616aa7f18daa7fa",
-          "9a927c37a31b80975c5c5467f112b61478c9493c046281046443525358a5acb0",
-          "6cda1e81667f869940401f05a55c8dea94dbdf3ceffb93b5f320a6462cfea44d",
-          "745538dea8ed9aec4466e67a9d0aecf9e7026ff16a792d1d6f306e8b67d3f34c",
-          "13acadb3541e75af50e02d5be56c2238b93d8f154ce5514be1558e6ee59a1432"
-        ]
-      },
-      "affected_products": [
-        "Ruckus wireless routers",
-        "ASUS AiCloud routers"
-      ],
-      "recommendations": [],
-      "first_seen": "2026-07-07T14:59:42.345401+00:00",
-      "last_updated": "2026-07-08T14:39:52.732595+00:00",
-      "summary": "UAT-7810 is an advanced persistent threat (APT) actor responsible for maintaining and proliferating the LapDogs Operational Relay Box (ORB) network. They continue to develop custom-made malware, including LONGLEASH, a new version of SHORTLEASH, and other tools like DOGLEASH, JARLEASH, and LEASHTEST. UAT-7810 primarily exploits known vulnerabilities in unpatched Ruckus wireless routers and ASUS AiCloud routers to gain initial access.",
-      "analysis": "UAT-7810 is a China-nexus threat actor that has been actively refining its bespoke malware to expand its Operational Relay Box (ORB) network. The ORB network serves as a secure relay infrastructure for other China-aligned advanced persistent threats (APTs), including UAT-5918. UAT-7810's malware suite includes LONGLEASH, a new version of SHORTLEASH, which significantly expands its capabilities. LONGLEASH can execute reverse shell, HTTP, DNS, SOCKS, TCP, ICMP, and UDP proxying with traffic redirection, SMTP client/server functionality, TLS and PKI support, and self-removal. DOGLEASH is a lightweight Linux backdoor deployed via web shell scripts, while JARLEASH is a Java-based administrative tool that provides web-based file management. LEASHTEST is a testing utility used to verify whether an MIPS IoT device can perform functions related to malware operations. UAT-7810 exploits known vulnerabilities in unpatched Ruckus wireless routers (CVE-2020-22653, CVE-2020-22658, CVE-2023-25717) and ASUS AiCloud routers (CVE-2025-2492) to gain initial access.",
-      "sources": [
-        {
-          "title": "UAT-7810 continues building ORB networks using new malware",
-          "url": "https://blog.talosintelligence.com/uat-7810/",
-          "source": "Cisco Talos"
-        },
-        {
-          "title": "Chinese hackers develop LONGLEASH malware to expand ORB network",
-          "url": "https://www.bleepingcomputer.com/news/security/chinese-hackers-develop-longleash-malware-to-expand-orb-network/",
-          "source": "BleepingComputer"
-        },
-        {
-          "title": "China-Linked UAT-7810 Expands ORB Network With New LONGLEASH Malware",
-          "url": "https://thehackernews.com/2026/07/china-linked-uat-7810-expands-orb.html",
           "source": "The Hacker News"
         }
       ]

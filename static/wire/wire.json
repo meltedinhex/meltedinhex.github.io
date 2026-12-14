@@ -1,99 +1,16 @@
 {
-  "generated_at": "2026-12-13T00:56:21.068172+00:00",
+  "generated_at": "2026-12-14T00:58:39.055882+00:00",
   "count": 373,
   "reports": [
     {
-      "slug": "walletlink-chrome-extension-fraud",
-      "name": "WalletLink",
-      "category": "malware",
+      "slug": "miasma-supply-chain-attack",
+      "name": "NemesIIS AI‑Enabled Exploitation Campaign",
+      "category": "exploit",
       "severity": "high",
       "confidence": 1.0,
       "faithfulness": 0.95,
-      "source_count": 2,
-      "ioc_count": 1,
-      "cves": [],
-      "malware_families": [
-        "WalletLink"
-      ],
-      "threat_actors": [],
-      "ttps": [
-        {
-          "id": "T1546.015",
-          "name": "Component Object Model Hijacking",
-          "tactic": "privilege escalation, persistence"
-        },
-        {
-          "id": "T1059.001",
-          "name": "PowerShell",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1185",
-          "name": "Browser Session Hijacking",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1539",
-          "name": "Steal Web Session Cookie",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1566.001",
-          "name": "Spearphishing Attachment",
-          "tactic": "initial access"
-        }
-      ],
-      "iocs": {
-        "sha256": [
-          "1a2d3bfcf63ebe6cd09484272fed35cf8f3eac2ddccd69a840cb016ebba1df02"
-        ]
-      },
-      "affected_products": [
-        "Google Chrome",
-        "Microsoft Edge",
-        "Windows 10",
-        "Windows 11"
-      ],
-      "recommendations": [
-        "Block installation of Chrome/Edge extensions via enterprise policy unless explicitly authorized.",
-        "Monitor for PowerShell processes that modify Chrome policy registry keys or create extension entries.",
-        "Detect and alert on the creation of native‑messaging host entries linked to unknown executables.",
-        "Implement strict email attachment scanning to detect double‑extension scripts such as *.pfd.js.",
-        "Enforce multi‑factor authentication that cannot be intercepted by browser overlays (e.g., hardware tokens).",
-        "Deploy browser isolation or secure web gateways to reduce exposure to malicious extensions.",
-        "Educate users to verify payee details on banking sites and to avoid opening unexpected invoice attachments."
-      ],
-      "first_seen": "2026-12-13T00:52:33.452181+00:00",
-      "last_updated": "2026-12-13T00:54:48.967257+00:00",
-      "summary": "WalletLink is a fraud kit delivered via a malicious Chrome (or Edge) extension that hijacks online banking sessions on Windows machines. The extension modifies transaction details, steals credentials, and can bypass multi‑factor authentication, all while keeping the victim unaware. Distribution relies on phishing attachments and policy abuse to install the extension without user interaction.",
-      "analysis": "### Overview WalletLink operates as a man‑in‑the‑browser (MiTB) tool. Once installed, the extension reads and rewrites the victim’s view of banking websites, swapping the payee account number and, in some cases, increasing the transfer amount. The victim sees the original details, while the bank receives the attacker‑controlled information. ### Delivery Mechanisms 1. **Phishing attachment** – An email with a double‑extension file (e.g., `invoice.pfd.js`). Opening the file launches a hidden PowerShell process that modifies Chrome’s enterprise policy settings, making the extension appear admin‑approved. 2. **Fake verification page** – A web page that prompts the user to press **Win+R** and paste a pre‑copied command, which again runs PowerShell to install the extension and approve the Chrome prompt via simulated input. Both methods avoid the Chrome Web Store, leveraging Chrome’s native‑messaging feature to communicate with a helper program on Windows, allowing the attacker to execute arbitrary commands. ### Capabilities - **Browser manipulation** – Reads user activity, injects site‑specific modules, and rewrites HTML to hide fraudulent transfers. - **Credential theft** – Exfiltrates cookies, OAuth tokens, and login credentials. - **Native messaging** – Executes PowerShell commands on the host system, providing a foothold beyond the browser. - **Live operator control** – Opens a persistent channel for a human operator to steer the session, display fake overlay screens for MFA codes, and block receipt/PDF downloads. - **Target scope** – Currently identified against 14 banking applications in Italy and Germany, covering both personal and business accounts. ### Technical Indicators The extension names follow the pattern `Cloud<random_string>`. Installation modifies Chrome’s policy registry keys to mark the extension as enterprise‑installed. PowerShell scripts are used to perform these changes. ### Impact By altering transaction details without alerting the user, WalletLink enables direct financial theft and circumvents traditional fraud detection that relies on user‑visible receipts. The use of native messaging and PowerShell also expands the attack surface to the underlying operating system.",
-      "sources": [
-        {
-          "title": "Malicious Chrome extension secretly redirects your bank transfer",
-          "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
-          "source": "Malwarebytes Labs"
-        },
-        {
-          "title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
-          "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
-          "source": "The Hacker News"
-        }
-      ]
-    },
-    {
-      "slug": "miasma-supply-chain-attack",
-      "name": "NemesIIS exploitation campaign",
-      "category": "vulnerability",
-      "severity": "high",
-      "confidence": 1.0,
-      "faithfulness": 0.9,
-      "source_count": 898,
-      "ioc_count": 1324,
+      "source_count": 901,
+      "ioc_count": 1336,
       "cves": [
         "CVE-2026-45321",
         "CVE-2026-48027",
@@ -943,7 +860,25 @@
         "CVE-2026-144435",
         "CVE-2026-145717",
         "CVE-2026-135312",
-        "CVE-2026-20961"
+        "CVE-2026-20961",
+        "CVE-2026-118284",
+        "CVE-2026-118743",
+        "CVE-2026-122200",
+        "CVE-2026-122203",
+        "CVE-2026-122209",
+        "CVE-2026-122215",
+        "CVE-2026-122272",
+        "CVE-2026-122273",
+        "CVE-2026-125611",
+        "CVE-2026-128272",
+        "CVE-2026-130134",
+        "CVE-2026-130196",
+        "CVE-2026-132569",
+        "CVE-2026-135353",
+        "CVE-2026-136561",
+        "CVE-2026-136562",
+        "CVE-2026-144367",
+        "CVE-2026-144368"
       ],
       "malware_families": [
         "Hades",
@@ -1865,7 +1800,22 @@
         "credential stealer",
         "Perseus",
         "PromptSpy",
-        "RemControl"
+        "RemControl",
+        "DARKDROP",
+        "DROIDMAIN",
+        "FORKSET",
+        "HEADACHE",
+        "MACMA",
+        "NIMPLANT",
+        "Nightdoor",
+        "POCOSTICK",
+        "PROTOSTAR",
+        "Roxwrapper",
+        "SManager",
+        "Shell",
+        "WACLOADER",
+        "WACRELAY",
+        "Quantum"
       ],
       "threat_actors": [
         "Famous Chollima",
@@ -2449,7 +2399,10 @@
         "UNC6851",
         "Secret Blizzard",
         "Storm-2453",
-        "Group-IB"
+        "Group-IB",
+        "Earth Longzhi",
+        "StormBamboo",
+        "Quantum"
       ],
       "ttps": [
         {
@@ -2458,25 +2411,50 @@
           "tactic": "initial access"
         },
         {
-          "id": "T1059.003",
-          "name": "Windows Command Shell",
-          "tactic": "execution"
+          "id": "T1055",
+          "name": "Process Injection",
+          "tactic": "stealth, privilege escalation"
         },
         {
-          "id": "T1068",
-          "name": "Exploitation for Privilege Escalation",
-          "tactic": "privilege escalation"
+          "id": "T1555",
+          "name": "Credentials from Password Stores",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1021",
+          "name": "Remote Services",
+          "tactic": "lateral movement"
         },
         {
           "id": "T1105",
           "name": "Ingress Tool Transfer",
           "tactic": "command and control"
+        },
+        {
+          "id": "T1547",
+          "name": "Boot or Logon Autostart Execution",
+          "tactic": "persistence, privilege escalation"
+        },
+        {
+          "id": "T1560",
+          "name": "Archive Collected Data",
+          "tactic": "collection"
         }
       ],
       "iocs": {
         "cve": [
           "CVE-2026-142748",
           "CVE-2026-105519"
+        ],
+        "domain": [
+          "doca.gov.in",
+          "nird.gov.in",
+          "aiimsraipur.edu.in"
         ],
         "url": [
           "https://www.elastic.co/security-labs/threat-command/disclosing-the-bloodalchemy-backdoor",
@@ -3808,26 +3786,39 @@
           "dfd5cb91d06b9649d4cab500343af80ad1144a9e46641cc406f43dd169003c22",
           "e1d16fb635060d23e889b0617d77f0cf06d00cc19b43a2c8b5ac53ac027ac722",
           "45bb8d1ab2c13bf4354294e13d3c9be15de625d807301905b98462f43f93e893",
-          "5e83b384a2f3d824611152e9dc7e7537b8f97908a9e86920ad83ecffa8687b71"
+          "5e83b384a2f3d824611152e9dc7e7537b8f97908a9e86920ad83ecffa8687b71",
+          "f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79",
+          "0b197845e99680fea65f703410a63b44dfee66341ca3ee240127f6d6ce27c2dc",
+          "768c0cdbdeb30c0a261eabee8286fc673a6852d18ac920bc77b0eba2c54e5075",
+          "9bbe13477917de0d3dcc1df205f8b0e02dc718c352535782ab0eff4e4cad5364",
+          "9448ecdf33ee8eec45a7f9b77419d33fc26bede73a0e91202767f4968584e6dd",
+          "bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c",
+          "e6c868b117119c29beb7d369093f8ee9690efacba12a8f666cdc139ca757ef9c",
+          "9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab",
+          "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856"
         ]
       },
       "affected_products": [
-        "Microsoft .NET Framework (ASP.NET runtime)",
-        "Microsoft Internet Information Services (IIS)"
+        "Microsoft .NET Framework (classic ASP.NET)",
+        "Microsoft Internet Information Services (IIS)",
+        "Microsoft Exchange Server (when hosted on vulnerable ASP.NET)",
+        "Microsoft SharePoint Server (when hosted on vulnerable ASP.NET)",
+        "Third‑party ASP.NET applications"
       ],
       "recommendations": [
-        "Deploy the December 8 (ASP.NET) and December 10 (IIS) security updates on all affected systems without delay.",
-        "Block external access to development and test servers running Vite, ASP.NET, or IIS unless required.",
-        "Enable Microsoft Defender for Endpoint and Defender for Identity detections for webshell activity and abnormal command execution.",
-        "Monitor for creation of unknown files in web directories, especially those with executable extensions, and for outbound HTTP connections to suspicious IPs.",
-        "Conduct a rapid inventory of internet‑facing IIS/ASP.NET servers and apply network segmentation or web‑application firewalls to limit exposure.",
-        "Audit for privilege‑escalation artifacts (PrintSpoofer, EfsPotato, PrintNotifyPotato) and remediate any discovered tools.",
-        "Leverage behavior‑based detection rules (e.g., Rapid7’s webshell detections) to catch post‑exploitation activity even for zero‑day exploits."
+        "Apply the December 8, 2026 .NET Framework update (CVE‑2026‑142748) and the December 10, 2026 out‑of‑band IIS update (CVE‑2026‑105519) on all affected servers immediately.",
+        "Reboot servers after patching to ensure the vulnerable code paths are unloaded.",
+        "Rotate all ASP.NET machine keys, database connection strings, and other secrets on any server that may have been compromised.",
+        "Deploy endpoint detection that can identify in‑memory C# compilation/execution patterns (e.g., unusual CLR activity, rapid code compilation calls).",
+        "Enable network‑level segmentation to limit lateral movement from compromised web servers to internal systems.",
+        "Monitor for ARTEX‑related indicators: frequent short‑lived HTTP requests to *.aspx endpoints, rapid successive commands after code compilation, and outbound connections to known AI model endpoints.",
+        "Conduct a thorough credential‑dump and secret‑scan of all servers that hosted vulnerable ASP.NET applications, and reset any exposed credentials.",
+        "Implement multi‑factor authentication and privileged access management for domain admin accounts to mitigate the impact of stolen credential databases."
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-13T00:54:01.616830+00:00",
-      "summary": "Microsoft observed rapid, mass exploitation of a critical ASP.NET remote code execution flaw (CVE-2026-142748, dubbed NemesIIS) and a concurrent IIS zero‑day (CVE-2026-105519). Within hours of public proof‑of‑concept release, threat actors deployed webshells across dozens of U.S. government and private‑sector networks, achieving SYSTEM‑level execution on many hosts. Immediate patching and active detection are essential.",
-      "analysis": "### Vulnerabilities - **CVE-2026-142748 (NemesIIS)** – An unauthenticated RCE in the ASP.NET runtime compilation pipeline of the .NET Framework (CVSS 9.8). Microsoft released a patch on 8 Dec 2026. The flaw is being exploited at scale, with attackers uploading webshells to compromised IIS servers. - **CVE-2026-105519** – A path‑equivalence weakness in IIS that bypasses Forms‑authentication restrictions and can lead to RCE (CVSS 8.1). An out‑of‑band update was issued on 10 Dec 2026 after the NemesIIS campaign was discovered. ### Exploitation Flow 1. **Automated scanning & exploitation** – Threat actors use an Agentic Offensive Framework (ARTEX) to locate vulnerable ASP.NET/IIS endpoints and launch the exploit without authentication. 2. **Webshell deployment** – Post‑exploitation detections (Rapid7) show immediate creation of webshells that enable command execution, user enumeration, and further reconnaissance. 3. **Privilege escalation** – Operators recorded SYSTEM‑level execution on 25 hosts using known Windows privilege‑escalation tools (PrintSpoofer, EfsPotato, PrintNotifyPotato). 4. **Persistence & lateral movement** – Webshells are used to run CMD/PowerShell commands, enumerate the environment, and download additional payloads. ### Impact - **Scope** – Logs from attacker infrastructure show active webshells on 83 hosts across 65 organizations, 44 of which are local governments, 10 state bodies, 10 federal agencies, and one foreign ministry. - **Speed** – Exploitation began within hours of the PoC commit (09 Dec 2026 07:58 UTC) and was observed in the wild the same day. - **Detection** – Microsoft Defender and Rapid7’s behavior‑based detections flagged webshell activity (e.g., `Webshell - IIS Spawns CMD`, `Webshell - Commands Launched by Webserver`) without needing CVE‑specific signatures. ### Mitigation Status - Patches for both CVEs are publicly available (Dec 8 and Dec 10 2026). CISA added NemesIIS to its KEV catalog and gave federal agencies a deadline of 13 Dec 2026 to remediate CVE‑2026‑105519. - Microsoft recommends immediate deployment of the patches, network‑level blocking of inbound traffic to development servers, and enabling Defender for Identity/Endpoint detections for webshell activity.",
+      "last_updated": "2026-12-14T00:28:56.299508+00:00",
+      "summary": "A coordinated, AI‑augmented threat operation is actively exploiting the critical ASP.NET vulnerability CVE‑2026‑142748 (Nemesis) across more than 500 IIS servers in 56 countries. Using the open‑source ARTEX agentic offensive framework, attackers achieve in‑memory code execution, harvest machine keys, database credentials, and move laterally to steal domain credentials, mailboxes, cloud keys and business databases. The rapid, post‑patch activity underscores the need for immediate patching, key rotation, and detection of AI‑driven in‑memory loaders.",
+      "analysis": "### Vulnerability Overview - **CVE‑2026‑142748 (Nemesis)**: Remote code execution in the ASP.NET runtime compilation pipeline of the .NET Framework. A single crafted web request can execute attacker‑controlled code within the IIS worker process. The flaw affects classic ASP.NET applications, including Exchange Server, SharePoint Server, and third‑party ASP.NET products, but not ASP.NET Core or .NET 5+. - **CVE‑2026‑105519**: A separate critical IIS vulnerability that allows unauthenticated bypass of application restrictions and possible RCE. Both were patched by Microsoft in early December 2026. ### Attack Flow 1. **Initial Access – Exploitation of Public‑Facing Application (T1190)** - Operators send crafted HTTP requests to vulnerable IIS/ASP.NET endpoints, achieving code execution inside the IIS worker process. 2. **In‑Memory Loader Deployment (T1055 – Process Injection / In‑Memory Execution)** - The payload is a loader that runs entirely in memory, leaving no files on disk. It compiles and runs C# code on the fly, similar to the behavior observed in the ShadowWraith backdoor. 3. **Credential & Secret Harvesting (T1081 – Credentials in Registry, T1555 – Credentials from Web Browsers, T1552 – Unsecured Credentials)** - Using the ARTEX framework, attackers search for ASP.NET machine keys, database connection strings, and other hard‑coded secrets. In one observed case the search lasted 21 minutes after compilation. 4. **Lateral Movement & Data Exfiltration (T1021 – Remote Services, T1105 – Ingress Tool Transfer)** - Compromised servers are used to pivot into internal networks of 23 organizations, where domain credential databases, LSASS memory, registry hives, mailboxes, cloud keys and business databases are exfiltrated. 5. **Persistence & Post‑Exploitation (T1547 – Boot or Logon Autostart Execution, T1560 – Archive Collected Data)** - Harvested secrets enable creation of new footholds and long‑term access, even after the underlying vulnerability is patched. ### AI‑Enabled Automation - **ARTEX**: An open‑source, AI‑driven penetration‑testing framework (leveraging a DeepSeek model) that autonomously plans, adapts, and executes attack steps. Microsoft observed ARTEX agents performing 43 distinct tasks across multiple targets, with many steps fully automated. - The framework can compile C# modules on‑the‑fly, search for secrets, and orchestrate multi‑vector attacks without continuous human oversight. ### Observed Scale & Impact - **532 IIS servers** in **56 countries** were compromised within days of the public patch release. - **23 organizations** suffered loss of high‑value assets (domain credentials, mailboxes, cloud keys, business databases). - The in‑memory loaders remained responsive on **576 of 594** endpoints at the last check, indicating persistent footholds. ### Related Activity - Parallel campaigns (e.g., StormBamboo phishing with the Sliver implant, ShadowWraith C# backdoor, and Chaos ransomware) demonstrate a broader trend of AI‑enabled tools being repurposed across espionage and financially motivated groups. While distinct, these activities share the same underlying capability: dynamic, in‑memory code execution driven by AI frameworks.",
       "sources": [
         {
           "title": "CrowdStrike 2026 Technology Threat Landscape Report: China&rsquo;s Ambitions Fuel Attacks",
@@ -8080,6 +8071,11 @@
           "source": "Microsoft Security Blog"
         },
         {
+          "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+          "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
+          "source": "Cisco Talos"
+        },
+        {
           "title": "Patch Tuesday - December 2026",
           "url": "https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026",
           "source": "Rapid7 Blog"
@@ -8290,6 +8286,11 @@
           "source": "Microsoft Security Blog"
         },
         {
+          "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+          "url": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+          "source": "BleepingComputer"
+        },
+        {
           "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
           "source": "Microsoft Security Blog"
@@ -8318,6 +8319,94 @@
           "title": "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532 IIS Servers in 56 Countries",
           "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
           "source": "SOCRadar"
+        },
+        {
+          "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+          "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
+    {
+      "slug": "walletlink-chrome-extension-fraud",
+      "name": "WalletLink",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 0.95,
+      "source_count": 2,
+      "ioc_count": 1,
+      "cves": [],
+      "malware_families": [
+        "WalletLink"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1546.015",
+          "name": "Component Object Model Hijacking",
+          "tactic": "privilege escalation, persistence"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1185",
+          "name": "Browser Session Hijacking",
+          "tactic": "collection"
+        },
+        {
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactic": "impact"
+        },
+        {
+          "id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "tactic": "initial access"
+        }
+      ],
+      "iocs": {
+        "sha256": [
+          "1a2d3bfcf63ebe6cd09484272fed35cf8f3eac2ddccd69a840cb016ebba1df02"
+        ]
+      },
+      "affected_products": [
+        "Google Chrome",
+        "Microsoft Edge",
+        "Windows 10",
+        "Windows 11"
+      ],
+      "recommendations": [
+        "Block installation of Chrome/Edge extensions via enterprise policy unless explicitly authorized.",
+        "Monitor for PowerShell processes that modify Chrome policy registry keys or create extension entries.",
+        "Detect and alert on the creation of native‑messaging host entries linked to unknown executables.",
+        "Implement strict email attachment scanning to detect double‑extension scripts such as *.pfd.js.",
+        "Enforce multi‑factor authentication that cannot be intercepted by browser overlays (e.g., hardware tokens).",
+        "Deploy browser isolation or secure web gateways to reduce exposure to malicious extensions.",
+        "Educate users to verify payee details on banking sites and to avoid opening unexpected invoice attachments."
+      ],
+      "first_seen": "2026-12-13T00:52:33.452181+00:00",
+      "last_updated": "2026-12-13T00:54:48.967257+00:00",
+      "summary": "WalletLink is a fraud kit delivered via a malicious Chrome (or Edge) extension that hijacks online banking sessions on Windows machines. The extension modifies transaction details, steals credentials, and can bypass multi‑factor authentication, all while keeping the victim unaware. Distribution relies on phishing attachments and policy abuse to install the extension without user interaction.",
+      "analysis": "### Overview WalletLink operates as a man‑in‑the‑browser (MiTB) tool. Once installed, the extension reads and rewrites the victim’s view of banking websites, swapping the payee account number and, in some cases, increasing the transfer amount. The victim sees the original details, while the bank receives the attacker‑controlled information. ### Delivery Mechanisms 1. **Phishing attachment** – An email with a double‑extension file (e.g., `invoice.pfd.js`). Opening the file launches a hidden PowerShell process that modifies Chrome’s enterprise policy settings, making the extension appear admin‑approved. 2. **Fake verification page** – A web page that prompts the user to press **Win+R** and paste a pre‑copied command, which again runs PowerShell to install the extension and approve the Chrome prompt via simulated input. Both methods avoid the Chrome Web Store, leveraging Chrome’s native‑messaging feature to communicate with a helper program on Windows, allowing the attacker to execute arbitrary commands. ### Capabilities - **Browser manipulation** – Reads user activity, injects site‑specific modules, and rewrites HTML to hide fraudulent transfers. - **Credential theft** – Exfiltrates cookies, OAuth tokens, and login credentials. - **Native messaging** – Executes PowerShell commands on the host system, providing a foothold beyond the browser. - **Live operator control** – Opens a persistent channel for a human operator to steer the session, display fake overlay screens for MFA codes, and block receipt/PDF downloads. - **Target scope** – Currently identified against 14 banking applications in Italy and Germany, covering both personal and business accounts. ### Technical Indicators The extension names follow the pattern `Cloud<random_string>`. Installation modifies Chrome’s policy registry keys to mark the extension as enterprise‑installed. PowerShell scripts are used to perform these changes. ### Impact By altering transaction details without alerting the user, WalletLink enables direct financial theft and circumvents traditional fraud detection that relies on user‑visible receipts. The use of native messaging and PowerShell also expands the attack surface to the underlying operating system.",
+      "sources": [
+        {
+          "title": "Malicious Chrome extension secretly redirects your bank transfer",
+          "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
+          "source": "Malwarebytes Labs"
+        },
+        {
+          "title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
+          "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+          "source": "The Hacker News"
         }
       ]
     },

@@ -1,16 +1,101 @@
 {
-  "generated_at": "2026-12-14T00:58:39.055882+00:00",
+  "generated_at": "2026-12-15T06:33:13.893309+00:00",
   "count": 373,
   "reports": [
     {
-      "slug": "miasma-supply-chain-attack",
-      "name": "NemesIIS AI‑Enabled Exploitation Campaign",
-      "category": "exploit",
+      "slug": "wordpress-plugin-notification-feed-poisoning",
+      "name": "WordPress Notification Feed Poisoning Campaign",
+      "category": "malware",
       "severity": "high",
       "confidence": 1.0,
       "faithfulness": 0.95,
-      "source_count": 901,
-      "ioc_count": 1336,
+      "source_count": 2,
+      "ioc_count": 3,
+      "cves": [],
+      "malware_families": [
+        "WP Uploads Manager"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1059.007",
+          "name": "JavaScript",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1078.001",
+          "name": "Default Accounts",
+          "tactic": "stealth, persistence, privilege escalation, initial access"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactic": "command and control"
+        },
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "tactic": "initial access"
+        }
+      ],
+      "iocs": {
+        "url": [
+          "https://kubiobuilder.com/wp-json/wp/v2/notification",
+          "http://extendthemes.com/wp-json/extendthemes/v1/notifications"
+        ],
+        "domain": [
+          "wpopupmakerr.com"
+        ]
+      },
+      "affected_products": [
+        "Kubio AI Page Builder",
+        "Colibri Page Builder",
+        "Mesmerize Companion",
+        "One Page Express Companion",
+        "Materialis Companion",
+        "SiteLeads",
+        "iConvert Email Marketer",
+        "iConvert Promoter",
+        "Popup Maker"
+      ],
+      "recommendations": [
+        "Update all affected plugins to the latest patched versions (Kubio 2.9.6+, Popup 1.25.0, etc.).",
+        "Disable or restrict remote notification feed functionality in plugin settings.",
+        "Audit and remove any unauthorized administrator accounts from the WordPress site.",
+        "Scan the filesystem for unknown plugins, especially those named “WP Uploads Manager”.",
+        "Block network traffic to malicious domains (e.g., wpopupmakerr.com) via DNS or proxy filtering.",
+        "Deploy a strict Content Security Policy to prevent inline script execution.",
+        "Monitor outbound HTTP/HTTPS requests from the WordPress server for anomalous destinations.",
+        "Limit plugin upload and file‑editing capabilities to trusted users only.",
+        "Maintain regular, clean backups and employ file‑integrity monitoring tools.",
+        "Provide security awareness training to site administrators about suspicious dashboard notices."
+      ],
+      "first_seen": "2026-12-09T23:56:48.947821+00:00",
+      "last_updated": "2026-12-15T06:04:46.878545+00:00",
+      "summary": "A supply‑chain campaign is abusing the remote notification feeds of several popular WordPress plugins to deliver malicious JavaScript. When an administrator views the dashboard, the script runs in the browser, creates hidden admin accounts and uploads a back‑door plugin (disguised as “WP Uploads Manager”). The attack has affected multiple plugins across the ExtendThemes ecosystem and the Popup Maker plugin, with active exploitation observed in early December 2026.",
+      "analysis": "### Overview Researchers from Wordfence disclosed that threat actors are compromising the **remote notification feed** used by a set of WordPress plugins to display promotional notices in the admin dashboard. The feed is a simple REST API endpoint that returns a JSON object containing a `message` field. The plugins fail to properly escape this field, resulting in a **cross‑site scripting (XSS)** vulnerability that allows arbitrary JavaScript to execute in the context of any logged‑in administrator. ### Attack Flow 1. **Feed Poisoning** – The attacker injects a malicious notice into the vendor‑controlled API endpoint (e.g., `https://kubiobuilder.com/wp-json/wp/v2/notification` or `http://extendthemes.com/wp-json/extendthemes/v1/notifications`). 2. **Browser‑Side Execution** – When an admin opens *wp‑admin*, the notice is rendered, and the embedded JavaScript runs with the admin’s session cookies. 3. **Credential Harvest & Persistence** – The script uses the authenticated session to: - Retrieve WordPress’s plugin‑upload nonce. - Download a ZIP payload from a look‑alike domain (e.g., `wpopupmakerr.com`). - Upload and activate a rogue plugin named **WP Uploads Manager**. - Create hidden administrator accounts for long‑term access. - Exfiltrate the newly created credentials and a password‑less login URL to the attacker’s C2. 4. **Post‑Compromise Capabilities** – The back‑door plugin grants the adversary full PHP code execution, file‑system manipulation (e.g., writing probes under `wp-content/uploads`), and the ability to install additional malicious components. ### Affected Plugins - **ExtendThemes ecosystem** (notification‑feed based): - Kubio AI Page Builder (≤ 2.9.5) - Colibri Page Builder (≤ 1.0.392) - Mesmerize Companion (≤ 1.6.179) - One Page Express Companion (≤ 1.6.55) - Materialis Companion (≤ 1.3.61) - SiteLeads (≤ 1.3.0) - iConvert Email Marketer (≤ 1.2.1) - iConvert Promoter (≤ 1.3.0) - **Popup Maker** (Core 1.17.1‑1.24.0) ### MITRE ATT&CK Mapping - **T1059.007 – JavaScript** – Malicious JavaScript delivered via the poisoned notice. - **T1078.001 – Valid Accounts (Administrator)** – Creation of hidden admin accounts for persistence. - **T1105 – Ingress Tool Transfer** – Downloading and uploading a malicious ZIP plugin. - **T1189 – Drive‑by Compromise** – Exploiting the insecure notification feed to gain initial foothold. ### Indicators of Compromise (IOCs) - **URLs**: - `https://kubiobuilder.com/wp-json/wp/v2/notification` - `http://extendthemes.com/wp-json/extendthemes/v1/notifications` - `http://wpopupmakerr.com/` (look‑alike domain serving the malicious loader) - **Malicious Plugin Name**: `WP Uploads Manager` - **Vulnerable Versions** (see list above). ### Defensive Recommendations 1. **Update Immediately** – Upgrade all affected plugins to the latest patched versions (Kubio 2.9.6+, Popup 1.25.0, etc.). 2. **Disable Remote Notification Feeds** – If the plugin permits, turn off the feature that fetches community notices or restrict it to HTTPS with certificate pinning. 3. **Audit Administrator Accounts** – Review the `wp_users` table for unexpected admin accounts and remove them. 4. **Scan for Rogue Plugins** – Search `wp-content/plugins` for unknown directories or files, especially those named “WP Uploads Manager”. 5. **Block Malicious Domains** – Add `*.wpopupmakerr.com` and the ExtendThemes feed domains to DNS/URL filtering blocks. 6. **Implement Content Security Policy (CSP)** – Enforce a CSP that disallows inline scripts and restricts script sources to trusted origins. 7. **Monitor Network Traffic** – Alert on outbound HTTP/HTTPS requests from the WordPress server to unknown domains, particularly during admin sessions. 8. **Apply Least‑Privilege Principles** – Limit plugin‑upload capabilities to trusted users and consider disabling file‑editing from the dashboard. 9. **Regular Backups & Integrity Checks** – Maintain clean backups and use file integrity monitoring to detect unauthorized changes. 10. **Educate Administrators** – Instruct admins to avoid clicking on unexpected dashboard notices and to report any suspicious UI elements immediately.",
+      "sources": [
+        {
+          "title": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
+          "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+          "source": "BleepingComputer"
+        }
+      ]
+    },
+    {
+      "slug": "miasma-supply-chain-attack",
+      "name": "Multiple unrelated cyber incidents (December 2026)",
+      "category": "other",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 0.95,
+      "source_count": 909,
+      "ioc_count": 1366,
       "cves": [
         "CVE-2026-45321",
         "CVE-2026-48027",
@@ -878,7 +963,10 @@
         "CVE-2026-136561",
         "CVE-2026-136562",
         "CVE-2026-144367",
-        "CVE-2026-144368"
+        "CVE-2026-144368",
+        "CVE-2026-147577",
+        "CVE-2024-37085",
+        "CVE-2024-40766"
       ],
       "malware_families": [
         "Hades",
@@ -1815,7 +1903,13 @@
         "Shell",
         "WACLOADER",
         "WACRELAY",
-        "Quantum"
+        "Quantum",
+        "Havoc C2",
+        "Paragon",
+        "n0n",
+        "TdAgent",
+        "LILITH_VITE_V3",
+        "_sw_rpc"
       ],
       "threat_actors": [
         "Famous Chollima",
@@ -2402,33 +2496,45 @@
         "Group-IB",
         "Earth Longzhi",
         "StormBamboo",
-        "Quantum"
+        "Quantum",
+        "Schoolboys",
+        "Wizard Spider"
       ],
       "ttps": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1003",
+          "name": "OS Credential Dumping",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactic": "exfiltration"
+        },
+        {
+          "id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "tactic": "initial access"
+        },
         {
           "id": "T1190",
           "name": "Exploit Public-Facing Application",
           "tactic": "initial access"
         },
         {
-          "id": "T1055",
-          "name": "Process Injection",
-          "tactic": "stealth, privilege escalation"
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
         },
         {
-          "id": "T1555",
-          "name": "Credentials from Password Stores",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1552",
-          "name": "Unsecured Credentials",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1021",
-          "name": "Remote Services",
-          "tactic": "lateral movement"
+          "id": "T1059.007",
+          "name": "JavaScript",
+          "tactic": "execution"
         },
         {
           "id": "T1105",
@@ -2436,25 +2542,23 @@
           "tactic": "command and control"
         },
         {
-          "id": "T1547",
-          "name": "Boot or Logon Autostart Execution",
-          "tactic": "persistence, privilege escalation"
-        },
-        {
-          "id": "T1560",
-          "name": "Archive Collected Data",
-          "tactic": "collection"
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactic": "stealth"
         }
       ],
       "iocs": {
         "cve": [
+          "CVE-2026-105519",
+          "CVE-2026-145705",
           "CVE-2026-142748",
-          "CVE-2026-105519"
+          "CVE-2026-140097"
         ],
         "domain": [
           "doca.gov.in",
           "nird.gov.in",
-          "aiimsraipur.edu.in"
+          "aiimsraipur.edu.in",
+          "bsnl.in"
         ],
         "url": [
           "https://www.elastic.co/security-labs/threat-command/disclosing-the-bloodalchemy-backdoor",
@@ -2764,6 +2868,14 @@
           "https://localaiphotoshop.com/files/rns.exe",
           "http://2.57.122.129:9099/inst787795.htaOther",
           "http://ai104xrppc.smartrelease.jp/wcnnp/wp-content/plugins/advanced-custom-fields-pro/acd.php",
+          "http://ai104xrppc.smartrelease.jp",
+          "https://deutz-diagnose.de/Update-Server/Deutz/scripts/GetContentListWildcard.php",
+          "https://deutz-diagnose.de/zz9977b/c.php",
+          "https://deutz-diagnose.de/zz9911b/c.php",
+          "https://deutz-diagnose.de/zz9911b/c.phpConfigured",
+          "https://deutz-diagnose.de/zz9911b/b.phpHost-identity",
+          "https://deutz-diagnose.de/zz9911b/p.ps1PowerShell",
+          "https://deutz-diagnose.de/zz9911b/g.phpPowerShell",
           "http://77.110.122.58:23205/cons_1.0.1.msi",
           "http://77.110.122.58:44479",
           "http://77.110.122.58",
@@ -3795,30 +3907,53 @@
           "bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c",
           "e6c868b117119c29beb7d369093f8ee9690efacba12a8f666cdc139ca757ef9c",
           "9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab",
-          "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856"
+          "08647765735ed01360a42d314b5e322ce38be7ae93f3c6031d26349f1f764856",
+          "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb",
+          "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470",
+          "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+          "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51",
+          "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd",
+          "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+          "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf",
+          "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905",
+          "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b",
+          "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389",
+          "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+          "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715",
+          "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47",
+          "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b",
+          "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea",
+          "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3",
+          "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf",
+          "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436",
+          "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478"
         ]
       },
       "affected_products": [
-        "Microsoft .NET Framework (classic ASP.NET)",
-        "Microsoft Internet Information Services (IIS)",
-        "Microsoft Exchange Server (when hosted on vulnerable ASP.NET)",
-        "Microsoft SharePoint Server (when hosted on vulnerable ASP.NET)",
-        "Third‑party ASP.NET applications"
+        "SerDia engine‑diagnostic software (DEUTZ AG)",
+        "Microsoft IIS",
+        "Microsoft ASP.NET",
+        "Vite development server",
+        "Node.js",
+        "Etherscan platform",
+        "Various AI coding tools (Anthropic Claude, OpenAI Codex, Google Antigravity, Gemini CLI)",
+        "Microsoft .NET runtime (ShadowWraith)",
+        "Various Indian government‑related websites"
       ],
       "recommendations": [
-        "Apply the December 8, 2026 .NET Framework update (CVE‑2026‑142748) and the December 10, 2026 out‑of‑band IIS update (CVE‑2026‑105519) on all affected servers immediately.",
-        "Reboot servers after patching to ensure the vulnerable code paths are unloaded.",
-        "Rotate all ASP.NET machine keys, database connection strings, and other secrets on any server that may have been compromised.",
-        "Deploy endpoint detection that can identify in‑memory C# compilation/execution patterns (e.g., unusual CLR activity, rapid code compilation calls).",
-        "Enable network‑level segmentation to limit lateral movement from compromised web servers to internal systems.",
-        "Monitor for ARTEX‑related indicators: frequent short‑lived HTTP requests to *.aspx endpoints, rapid successive commands after code compilation, and outbound connections to known AI model endpoints.",
-        "Conduct a thorough credential‑dump and secret‑scan of all servers that hosted vulnerable ASP.NET applications, and reset any exposed credentials.",
-        "Implement multi‑factor authentication and privileged access management for domain admin accounts to mitigate the impact of stolen credential databases."
+        "Apply the latest patches for Microsoft IIS (CVE-2026-145705) and ASP.NET (CVE-2026-142748) immediately across all web‑facing servers.",
+        "Implement strict code‑signing and integrity verification for software update channels to prevent supply‑chain compromise.",
+        "Deploy endpoint detection and response (EDR) solutions capable of detecting agentic framework behaviors such as rapid script redeployment and in‑memory C# compilation.",
+        "Monitor for abnormal credential‑dumping activity and exfiltration of authentication tokens, especially from AI development environments.",
+        "Block outbound traffic to known Sliver C2 infrastructure and enforce multi‑factor authentication for privileged accounts.",
+        "Conduct phishing awareness training focused on disaster‑related lures and compromised government email accounts.",
+        "Leverage Microsoft Defender signatures for ShadowWraith, FrostyStash, and FrostyMorph, and use the released de‑obfuscator for deeper analysis.",
+        "Regularly audit third‑party domains and supply‑chain dependencies for signs of compromise."
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-14T00:28:56.299508+00:00",
-      "summary": "A coordinated, AI‑augmented threat operation is actively exploiting the critical ASP.NET vulnerability CVE‑2026‑142748 (Nemesis) across more than 500 IIS servers in 56 countries. Using the open‑source ARTEX agentic offensive framework, attackers achieve in‑memory code execution, harvest machine keys, database credentials, and move laterally to steal domain credentials, mailboxes, cloud keys and business databases. The rapid, post‑patch activity underscores the need for immediate patching, key rotation, and detection of AI‑driven in‑memory loaders.",
-      "analysis": "### Vulnerability Overview - **CVE‑2026‑142748 (Nemesis)**: Remote code execution in the ASP.NET runtime compilation pipeline of the .NET Framework. A single crafted web request can execute attacker‑controlled code within the IIS worker process. The flaw affects classic ASP.NET applications, including Exchange Server, SharePoint Server, and third‑party ASP.NET products, but not ASP.NET Core or .NET 5+. - **CVE‑2026‑105519**: A separate critical IIS vulnerability that allows unauthenticated bypass of application restrictions and possible RCE. Both were patched by Microsoft in early December 2026. ### Attack Flow 1. **Initial Access – Exploitation of Public‑Facing Application (T1190)** - Operators send crafted HTTP requests to vulnerable IIS/ASP.NET endpoints, achieving code execution inside the IIS worker process. 2. **In‑Memory Loader Deployment (T1055 – Process Injection / In‑Memory Execution)** - The payload is a loader that runs entirely in memory, leaving no files on disk. It compiles and runs C# code on the fly, similar to the behavior observed in the ShadowWraith backdoor. 3. **Credential & Secret Harvesting (T1081 – Credentials in Registry, T1555 – Credentials from Web Browsers, T1552 – Unsecured Credentials)** - Using the ARTEX framework, attackers search for ASP.NET machine keys, database connection strings, and other hard‑coded secrets. In one observed case the search lasted 21 minutes after compilation. 4. **Lateral Movement & Data Exfiltration (T1021 – Remote Services, T1105 – Ingress Tool Transfer)** - Compromised servers are used to pivot into internal networks of 23 organizations, where domain credential databases, LSASS memory, registry hives, mailboxes, cloud keys and business databases are exfiltrated. 5. **Persistence & Post‑Exploitation (T1547 – Boot or Logon Autostart Execution, T1560 – Archive Collected Data)** - Harvested secrets enable creation of new footholds and long‑term access, even after the underlying vulnerability is patched. ### AI‑Enabled Automation - **ARTEX**: An open‑source, AI‑driven penetration‑testing framework (leveraging a DeepSeek model) that autonomously plans, adapts, and executes attack steps. Microsoft observed ARTEX agents performing 43 distinct tasks across multiple targets, with many steps fully automated. - The framework can compile C# modules on‑the‑fly, search for secrets, and orchestrate multi‑vector attacks without continuous human oversight. ### Observed Scale & Impact - **532 IIS servers** in **56 countries** were compromised within days of the public patch release. - **23 organizations** suffered loss of high‑value assets (domain credentials, mailboxes, cloud keys, business databases). - The in‑memory loaders remained responsive on **576 of 594** endpoints at the last check, indicating persistent footholds. ### Related Activity - Parallel campaigns (e.g., StormBamboo phishing with the Sliver implant, ShadowWraith C# backdoor, and Chaos ransomware) demonstrate a broader trend of AI‑enabled tools being repurposed across espionage and financially motivated groups. While distinct, these activities share the same underlying capability: dynamic, in‑memory code execution driven by AI frameworks.",
+      "last_updated": "2026-12-15T06:04:10.019807+00:00",
+      "summary": "The eight sources describe several distinct cyber incidents observed in December 2026, including a software‑supply‑chain attack that leveraged an agentic offensive framework to deliver credential‑stealing malware, the global takedown of the Akira ransomware infrastructure, exploitation of newly disclosed Microsoft IIS and ASP.NET vulnerabilities, the discovery of the ShadowWraith .NET backdoor used by the Russian state‑linked group Secret Blizzard, a Vite‑related implant that harvests AI coding tool credentials, and a China‑linked phishing campaign delivering the Sliver implant. Each report details its own actors, techniques, and impact, and no single threat entity unifies all of them.",
+      "analysis": "### Supply‑chain credential theft (Agentic Offensive Framework) - Threat actors compromised the update channel for **SerDia**, the engine‑diagnostic software of DEUTZ AG, and pushed malicious updater binaries to hundreds of organizations. - The malicious payload was delivered via an **agentic offensive framework (AOF)**, likely an ARTEX derivative, allowing rapid re‑delivery of updated collection scripts (seven revisions in under two hours). - Primary goal: harvest and exfiltrate Windows credentials from infected endpoints. ### Akira ransomware takedown (Operation Dystopia) - Coordinated law‑enforcement action across 13 countries resulted in the arrest of a suspect in Romania, seizure or disruption of >300 servers and domains, and the confiscation of >€3 million in crypto and fiat assets. - Since March 2023, Akira claimed thousands of victims and extorted an estimated €355 million, with €224 million paid since September 2025. - The operation also produced forensic images of >750 servers and recovered logs, wallets, and communications. ### Exploitation of Microsoft IIS/ASP.NET flaws - Two zero‑day vulnerabilities—**CVE‑2026‑145705 (IIS2Bleed)** and **CVE‑2026‑142748 (NemesIIS)**—were actively probed and exploited, delivering a variety of payloads (miners, trojans, ransomware). Over 266 480 exploitation attempts were observed in a single week. - Etherscan disclosed that attackers leveraged these flaws to compromise some of its servers, prompting patching, key rotation, and hardening. ### ShadowWraith .NET backdoor (Secret Blizzard/Turla) - Microsoft reverse‑engineered **ShadowWraith**, a three‑process framework that compiles attacker‑supplied C# code in memory, uses a shared obfuscation library (**FrostyMorph**), and spreads functionality across hidden processes (**FrostyStash**). - The tool is attributed to the Russian state‑sponsored group **Secret Blizzard** (also known as Turla, Uroburos, etc.) and is linked to a specific cluster (Storm‑2453). - Microsoft released hash values, detection signatures, and an open‑source de‑obfuscator. ### Vite AI‑credential stealing implant - Exploits **CVE‑2026‑140097**, a critical improper escaping bug in the Vite development server, to plant a backdoor that listens on `/_sw_rpc`. - The implant extracts credentials and tokens for AI coding tools such as Anthropic Claude, OpenAI Codex, Google Antigravity, and Gemini CLI by reading keychain files and OAuth token stores. - Payload patches Node.js `http.Server.prototype.emit` and `https.Server.prototype.emit` to execute malicious JavaScript. ### Sliver phishing campaign (StormBamboo) - A China‑nexus actor (StormBamboo, also known as Bronze Highland, Daggerfly, Evasive Panda) used flood‑related lures to spear‑phish Tibetan and other Asian NGOs and government entities. - Emails were sent from a compromised Bagmati Provincial Government account and contained links to malicious files hosted on compromised Indian government‑related domains (e.g., `doca.gov.in`, `nird.gov.in`, `aiimsraipur.edu.in`). - The campaign delivered the **Sliver** implant, a known C2 framework used for espionage. ### Cross‑cutting observations - All incidents demonstrate a trend toward **rapid, automated re‑deployment** of malicious code (agentic frameworks, automated exploit kits, and dynamic backdoors). - Credential theft remains a core objective, whether via supply‑chain harvesters, AI‑tool token grabbers, or traditional credential dumping. - Nation‑state actors (Russia’s Secret Blizzard, China‑linked StormBamboo) and financially motivated groups (Akira ransomware) continue to leverage both zero‑day exploits and compromised legitimate infrastructure to achieve their goals.",
       "sources": [
         {
           "title": "CrowdStrike 2026 Technology Threat Landscape Report: China&rsquo;s Ambitions Fuel Attacks",
@@ -3903,6 +4038,11 @@
         {
           "title": "New Details Emerge on VAPOR PANDA&rsquo;s Ongoing Global ARTEX Campaign",
           "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+          "source": "CrowdStrike Blog"
+        },
+        {
+          "title": "How the Falcon Platform Defends Against CVE-2026-142748 (NemesIIS)",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/",
           "source": "CrowdStrike Blog"
         },
         {
@@ -8324,6 +8464,41 @@
           "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
           "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
           "source": "The Hacker News"
+        },
+        {
+          "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+          "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "ShadowWraith: Microsoft Unpacks Secret Blizzard’s .NET Backdoor",
+          "url": "https://socradar.io/blog/shadowwraith-secret-blizzard-net-backdoor/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+          "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "14th December– Threat Intelligence Report",
+          "url": "https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/",
+          "source": "Check Point Research"
+        },
+        {
+          "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+          "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+          "source": "BleepingComputer"
+        },
+        {
+          "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+          "source": "Microsoft Security Blog"
         }
       ]
     },
@@ -9265,207 +9440,6 @@
           "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
           "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
           "source": "The Hacker News"
-        }
-      ]
-    },
-    {
-      "slug": "device-code-phishing-attacks",
-      "name": "SkyW4lker Device Code Phishing Campaign",
-      "category": "phishing",
-      "severity": "medium",
-      "confidence": 1.0,
-      "faithfulness": 1.0,
-      "source_count": 18,
-      "ioc_count": 33,
-      "cves": [],
-      "malware_families": [
-        "BlueKit",
-        "CoGUI",
-        "Haozi",
-        "Iron Man System",
-        "GeorgeGinx",
-        "SkyW4lker",
-        "WKLP"
-      ],
-      "threat_actors": [
-        "EvilTokens",
-        "Kali365",
-        "Storm-2372",
-        "Spring Ring",
-        "petrushka",
-        "UAT-11985"
-      ],
-      "ttps": [
-        {
-          "id": "T1566.002",
-          "name": "Spearphishing Link",
-          "tactic": "initial access"
-        },
-        {
-          "id": "T1078.004",
-          "name": "Cloud Accounts",
-          "tactic": "stealth, persistence, privilege escalation, initial access"
-        },
-        {
-          "id": "T1098.004",
-          "name": "SSH Authorized Keys",
-          "tactic": "persistence, privilege escalation"
-        },
-        {
-          "id": "T1621",
-          "name": "Multi-Factor Authentication Request Generation",
-          "tactic": "credential access"
-        }
-      ],
-      "iocs": {
-        "url": [
-          "https://mononapfp.sharepoint.com/:f:/document/INV-IgCx1X50pgUjR7iAjZL2fuQaAW4GfKVs6wHT3BYv9sgwW7g",
-          "https://mononapfpcom.sharepoint.com/:f:/g/IgAdH_aaBPMcQbtINZzC1TsLARj3dHj63MnKjvnY-QJrKEc\"Discovery",
-          "https://san-sid.com/owners",
-          "https://gpimmlgration.com/static-export/api/device/start",
-          "https://gpimmlgration.com/static-export",
-          "https://www.huntress.com/blog/railway-paas-m365-token-replay-campaign",
-          "https://reallifeaccounting.com/themelist0.htmlURLObserved",
-          "https://outagerestored.sbs/topics_pxyk/themelist0.html"
-        ],
-        "ipv4": [
-          "38.248.95.214",
-          "193.32.248.251",
-          "193.138.7.142",
-          "185.65.134.209",
-          "178.130.47.46",
-          "5.181.3.106",
-          "2.56.172.214",
-          "185.234.67.53",
-          "45.8.157.185",
-          "80.66.72.215",
-          "136.0.20.6",
-          "185.213.155.226",
-          "185.155.99.161",
-          "92.118.232.131",
-          "45.182.189.80",
-          "185.65.133.51",
-          "45.33.22.47",
-          "198.23.223.185",
-          "162.120.17.69",
-          "181.214.147.42",
-          "92.62.251.249",
-          "37.252.11.196",
-          "146.103.38.149",
-          "193.109.193.166"
-        ],
-        "sha256": [
-          "24ab9fe5d5be62d3bf055a0ca4508e8bca2996b6d78649dce8145d8a27bc1c5b"
-        ]
-      },
-      "affected_products": [
-        "Microsoft 365 (Azure AD, Entra ID)",
-        "Microsoft Teams",
-        "Microsoft Defender XDR"
-      ],
-      "recommendations": [
-        "Enable Conditional Access policies that block or require additional verification for device‑code flow sign‑ins.",
-        "Monitor Azure AD audit logs for new device registrations with the \"MH-\" naming pattern or missing hardware identifiers.",
-        "Correlate Microsoft Defender XDR device‑code phishing alerts with Entra ID device‑registration events to generate high‑severity incidents.",
-        "Educate users about phishing lures that reference Microsoft 365 outages, Teams meeting invites, or business documents, emphasizing that legitimate device‑code flows never require copying codes from a web page.",
-        "Restrict the ability to register devices to a defined set of managed devices or require admin approval for new device registrations.",
-        "Deploy URL filtering and anti‑phishing solutions that can detect the known malicious sender domains and tracking‑link patterns used in the campaign.",
-        "Consider disabling the device‑code authentication flow for high‑risk accounts if it is not required for legitimate business processes."
-      ],
-      "first_seen": "2026-06-25T15:00:17.817032+00:00",
-      "last_updated": "2026-12-04T17:39:27.253619+00:00",
-      "summary": "SkyW4lker is an active, large‑scale phishing campaign that abuses Microsoft 365’s legitimate device‑code authentication flow to register attacker‑controlled devices in victim Azure AD tenants. Since November 2026 the campaign has added hundreds of rogue devices across hundreds of organizations, using varied lures—including fake Microsoft 365 outage notices, forged Teams meeting‑booking pages, and contract‑oriented emails—to trick users into authorizing the attacker’s device. The abuse bypasses password theft and MFA, giving the adversary persistent cloud access with minimal forensic footprints.",
-      "analysis": "### Overview SkyW4lker leverages the **Microsoft device‑code flow**, a legitimate OAuth mechanism that allows a user to sign in on a device without a browser. The attacker sends a phishing email that appears to be a Microsoft 365 service‑health alert, a Teams meeting invitation, or a business document (contract/invoice). The email contains a link that redirects through several domains before landing on a spoofed page that mimics a Teams meeting scheduler or a generic “confirm meeting” UI. When the victim follows the flow, the site silently initiates a device‑code request to Azure AD, receives a user‑code, and copies it to the clipboard. The victim is then sent to the genuine Microsoft device‑login page where they enter the code, thereby **authorizing the attacker’s device**. Azure AD registers the device under the victim’s identity, showing a default Windows build and a name that begins with **\"MH-\"**. The attacker can then use the device’s token to access the tenant’s resources without needing the user’s password or MFA token. ### Campaign Scale & Timeline - **First observed:** mid‑October 2026 (initial sandbox analyses). - **Peak activity:** early November 2026, with a high‑volume outage‑lure campaign reported on 13 Nov 2026. - **Registrations tracked:** 468 rogue devices across 326 user accounts in 305 organizations (Huntress data, 2‑week window). - **Geography:** 46 % of sandbox samples originated from the United States; other affected regions include Japan, Australia, and India. ### Attack Flow 1. **Spear‑phishing email** – uses a trusted‑looking sender domain, a subject referencing a Microsoft 365 outage or a meeting request, and a unique tracking link. 2. **Redirect chain** – leads to a phishing site that mimics a Teams meeting‑booking flow. 3. **Device‑code request** – the site silently calls the Azure AD device‑code endpoint, receives a user code, and copies it to the clipboard. 4. **User interaction** – victim clicks “Confirm Meeting” (or similar), is redirected to the legitimate Microsoft device‑login page, and enters the code. 5. **Device registration** – Azure AD registers the attacker‑controlled device (named “MH‑…”) under the victim’s identity. 6. **Post‑registration abuse** – the attacker can obtain Azure AD tokens and access cloud resources (e.g., Exchange, SharePoint) using the device’s credentials. ### Distinguishing Features - **Device naming pattern** – all rogue devices start with **\"MH-\"** and report a default Windows build, making them easy to flag. - **Use of legitimate Microsoft pages** – the final authentication step occurs on Microsoft’s own device‑login portal, bypassing typical credential‑theft indicators. - **Multi‑vector lures** – outage notices, Teams meeting scheduler UI, and business‑document attachments are all employed to increase click‑through rates. - **No password or MFA capture** – the attack sidesteps password phishing and MFA challenges entirely. ### MITRE ATT&CK Mapping - **T1566.002 – Phishing: Spearphishing Link** – delivery of malicious links via crafted emails. - **T1078.004 – Valid Accounts: Cloud Accounts** – use of a legitimate Azure AD device token to gain authorized access. - **T1098.004 – Account Manipulation: Cloud Account Modification** – registration of attacker‑controlled devices to victim accounts. - **T1621 – Multi‑Factor Authentication Request Generation** – indirect bypass of MFA by leveraging the device‑code flow. ### Detection Gaps Because the final authentication occurs on Microsoft’s own login page, traditional credential‑theft alerts are often silent. The primary observable artifact is the anomalous device registration event (device name, build, missing hardware IDs). Correlating Defender XDR alerts for “device code phishing” with Entra ID audit logs is essential for timely detection.",
-      "sources": [
-        {
-          "title": "We Need to Talk About Device Code Phishing",
-          "url": "https://www.huntress.com/blog/tradecraft-tuesday-device-code-phishing-explained",
-          "source": "Huntress"
-        },
-        {
-          "title": "ARToken: Inside an EvilTokens affiliate panel targeting Microsoft 365",
-          "url": "https://blog.talosintelligence.com/artoken-inside-an-eviltokens-affiliate-panel-targeting-microsoft-365/",
-          "source": "Cisco Talos"
-        },
-        {
-          "title": "ARToken PhaaS exposes EvilTokens' Microsoft 365 phishing toolkit",
-          "url": "https://www.bleepingcomputer.com/news/security/artoken-phaas-exposes-eviltokens-microsoft-365-phishing-toolkit/",
-          "source": "BleepingComputer"
-        },
-        {
-          "title": "DEBULL Tooling Abuses Microsoft Device-Code Flow to Target M365 Accounts",
-          "url": "https://thehackernews.com/2026/07/debull-tooling-abuses-microsoft-device.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "Greatness PhaaS Adds Device Code Phishing to Bypass MFA and Steal Tokens",
-          "url": "https://thehackernews.com/2026/08/greatness-phaas-adds-device-code.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "Phishing service spoofs RingCentral to steal Microsoft 365 accounts",
-          "url": "https://www.bleepingcomputer.com/news/security/phishing-service-spoofs-ringcentral-to-steal-microsoft-365-accounts/",
-          "source": "BleepingComputer"
-        },
-        {
-          "title": "Kali365 Weaponizes Microsoft Authentication Against US Companies: New Enterprise Risk",
-          "url": "https://thehackernews.com/2026/08/kali365-weaponizes-microsoft.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "Microsoft 365 AitM Phishing Hijacks Accounts to Collect Payroll and Finance Emails",
-          "url": "https://thehackernews.com/2026/08/microsoft-365-aitm-phishing-hijacks.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "Spring Ring: An Inside Look at Voice Phishing Campaigns in Microsoft Teams",
-          "url": "https://unit42.paloaltonetworks.com/spring-ring-voice-phishing-campaigns/",
-          "source": "Unit 42 (Palo Alto)"
-        },
-        {
-          "title": "AI-powered phishkit arms criminals with account-hijacking tools in 10 minutes",
-          "url": "https://www.malwarebytes.com/blog/threat-intel/2026/10/ai-powered-phishkit-arms-criminals-with-account-hijacking-tools-in-10-minutes",
-          "source": "Malwarebytes Labs"
-        },
-        {
-          "title": "UAT-11985: AI-assisted event lures delivering real-time Google AitM phishing",
-          "url": "https://blog.talosintelligence.com/uat-11985/",
-          "source": "Cisco Talos"
-        },
-        {
-          "title": "The hidden network: Inside the phishing infrastructure ecosystem powering global cybercrime",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/",
-          "source": "Microsoft Security Blog"
-        },
-        {
-          "title": "UAT-11985 Uses Fake Event Invites to Target Taiwan Research Affiliates With Google AitM Phishing",
-          "url": "https://thehackernews.com/2026/10/uat-11985-uses-fake-event-invites-to.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "American Organizations Under Attack: Skyw4lker Device Code Phishing Campaign Exposed",
-          "url": "https://thehackernews.com/2026/10/american-organizations-under-attack.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "5 Active Cyber Threats That Put US Enterprises at Risk in October 2026",
-          "url": "https://thehackernews.com/2026/11/5-active-cyber-threats-that-put-us.html",
-          "source": "The Hacker News"
-        },
-        {
-          "title": "Crafty Microsoft Teams Booking Flow Disguises Device Code Phishing",
-          "url": "https://www.huntress.com/blog/crafty-microsoft-teams-booking-flow-disguises-device-code-phishing",
-          "source": "Huntress"
-        },
-        {
-          "title": "High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/",
-          "source": "Microsoft Security Blog"
-        },
-        {
-          "title": "M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations",
-          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
-          "source": "Huntress"
         }
       ]
     },

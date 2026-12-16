@@ -1,7 +1,82 @@
 {
-  "generated_at": "2026-12-16T04:41:17.389586+00:00",
-  "count": 373,
+  "generated_at": "2026-12-16T20:06:47.840382+00:00",
+  "count": 374,
   "reports": [
+    {
+      "slug": "hashwhisker-rat",
+      "name": "HashWhisker",
+      "category": "malware",
+      "severity": "low",
+      "confidence": 1.0,
+      "faithfulness": 0.92,
+      "source_count": 1,
+      "ioc_count": 1,
+      "cves": [],
+      "malware_families": [
+        "HashWhisker"
+      ],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactic": "stealth"
+        },
+        {
+          "id": "T1113",
+          "name": "Screen Capture",
+          "tactic": "collection"
+        },
+        {
+          "id": "T1056.001",
+          "name": "Keylogging",
+          "tactic": "collection, credential access"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactic": "exfiltration"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactic": "command and control"
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "207.148.122.97"
+        ]
+      },
+      "affected_products": [
+        "Microsoft Windows (64‑bit)",
+        "MinGW‑w64 compiled binaries"
+      ],
+      "recommendations": [
+        "Deploy the published YARA rule to hunt for HashWhisker binaries on endpoints and file servers.",
+        "Monitor network traffic to and from the IP address 207.148.122.97 and look for Ligolo‑mp tunneling signatures.",
+        "Implement behavioral detection for import‑less PE files that resolve APIs via hash tables.",
+        "Enforce strict execution controls (e.g., AppLocker, Windows Defender Application Control) to block unsigned executables from unknown locations.",
+        "Conduct regular audits of publicly exposed directories for accidental leakage of malicious tools.",
+        "Educate incident response teams on the 22‑command set to improve forensic triage when a compromise is suspected."
+      ],
+      "first_seen": "2026-12-16T19:19:49.387114+00:00",
+      "last_updated": "2026-12-16T19:19:49.387128+00:00",
+      "summary": "HashWhisker is a newly discovered Windows remote‑access trojan identified in an openly accessible directory that also hosted modified Ligolo‑mp tunneling agents. The implant provides 22 commands for file management, process execution, screenshot capture, keylogging, and data exfiltration, and employs runtime API hashing to evade static analysis. No active command‑and‑control server was observed, and the tool has not yet been linked to any known threat actor.",
+      "analysis": "### Overview Insikt Group uncovered HashWhisker in an open directory hosted at **207.148.122.97**. The directory contained a mix of public tooling and customized versions of the **Ligolo‑mp** tunneling framework, suggesting that adversaries may pair legitimate open‑source utilities with bespoke malware. ### Implant Architecture - **Binary**: 27,136‑byte unsigned PE32+ console executable compiled with MinGW‑w64 GCC 9.3 for 64‑bit Windows. - **Import‑less design**: The PE has an empty import table. All Windows API calls are resolved at runtime via a hash‑based lookup table, obscuring the functions from static analysis tools. - **Hash algorithm**: Each exported function name is hashed using a custom 32‑bit routine (`v = ((v * 0x10001) | 0x3600000) + c`). The resulting hash indexes a function‑pointer slot used throughout the malware. - **Configuration**: Communication is encrypted with RC4, and the C2 server was offline during analysis, so command‑and‑response formats were reconstructed from the code. ### Capabilities (22 Commands) - **File management**: list, read, write, delete, and upload/download files. - **Process execution**: launch arbitrary commands on the host. - **Surveillance**: capture screenshots, record keystrokes (keylogging), and enumerate running processes. - **Data exfiltration**: transfer stolen files back to the attacker, likely via the Ligolo‑mp tunnel. ### Threat Landscape The implant is **previously undocumented** and has not been attributed to any known APT or cybercrime group. Its presence in a publicly accessible directory indicates a low barrier to acquisition, raising the risk of opportunistic use by multiple actors. ### Detection Insikt Group released a YARA rule derived from a single sample to enable hunting based on static characteristics (e.g., the hash‑based API resolution pattern). Because the rule is sample‑specific, it should be used for detection rather than outright blocking. ### MITRE ATT&CK Mapping - **T1027** – Obfuscated Files or Information (runtime API hashing, import‑less PE). - **T1113** – Screen Capture. - **T1056.001** – Input Capture: Keylogging. - **T1059.001** – Command and Scripting Interpreter (process execution commands). - **T1041** – Exfiltration Over Command and Control Channel. - **T1105** – Ingress Tool Transfer (use of Ligolo‑mp tunnel for data movement).",
+      "sources": [
+        {
+          "title": "HashWhisker: A New Windows RAT with 22 Commands",
+          "url": "https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis",
+          "source": "Recorded Future"
+        }
+      ]
+    },
     {
       "slug": "terminalfix-clickfix-lure",
       "name": "TerminalFix",

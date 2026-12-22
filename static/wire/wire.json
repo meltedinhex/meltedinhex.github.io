@@ -1,7 +1,77 @@
 {
-  "generated_at": "2026-12-21T19:09:15.395103+00:00",
-  "count": 375,
+  "generated_at": "2026-12-22T16:54:00.451658+00:00",
+  "count": 376,
   "reports": [
+    {
+      "slug": "pymilvus-supply-chain-credential-stealer",
+      "name": "PyMilvus malicious package 3.0.6 supply‑chain attack",
+      "category": "malware",
+      "severity": "medium",
+      "confidence": 1.0,
+      "faithfulness": 0.9,
+      "source_count": 1,
+      "ioc_count": 1,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1059.006",
+          "name": "Python",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1555.003",
+          "name": "Credentials from Web Browsers",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1003.001",
+          "name": "LSASS Memory",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1041",
+          "name": "Exfiltration Over C2 Channel",
+          "tactic": "exfiltration"
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "131.162.125.176"
+        ]
+      },
+      "affected_products": [
+        "PyMilvus Python SDK (pymilvus)",
+        "Milvus vector database (via SDK)",
+        "AI developer tools: Claude Code, Gemini CLI, OpenCode, OpenClaw"
+      ],
+      "recommendations": [
+        "Immediately uninstall any instance of `pymilvus` version 3.0.6 and reinstall the safe version 3.0.5 from a trusted source.",
+        "Purge local and CI/CD package caches to eliminate residual malicious artifacts.",
+        "Enable strict package signing verification (e.g., PEP 458/PEP 480) and consider using a private PyPI mirror with provenance checks.",
+        "Audit logs for imports of `pymilvus` and for outbound HTTP connections to 131.162.125.176:8080.",
+        "Rotate all cloud provider credentials, source‑control tokens, and AI‑tool API keys that may have been present in affected environments.",
+        "Implement CI/CD hardening: restrict write access to release pipelines, enforce multi‑person code review for release automation, and monitor for unexpected changes to release workflow files.",
+        "Adopt software‑bill‑of‑materials (SBOM) tracking to quickly identify downstream projects that depend on PyMilvus."
+      ],
+      "first_seen": "2026-12-22T16:28:58.956080+00:00",
+      "last_updated": "2026-12-22T16:28:58.956087+00:00",
+      "summary": "A short‑lived software supply‑chain compromise injected a credential‑stealing payload into version 3.0.6 of the PyMilvus Python SDK. The malicious code executed on import, attempting to harvest cloud tokens, source‑control credentials, and AI‑tool secrets, and to exfiltrate them via an unencrypted HTTP request to a malicious server. The exfiltration failed due to a bug, but the incident demonstrates the risk of trusted publishing pipelines and the need for immediate remediation.",
+      "analysis": "### Incident timeline - **December 22, 2026** – A GitHub automation account (`sre‑ci‑robot`) was used to modify `pymilvus/__init__.py`, adding ~160 lines of malicious code. - The altered source was published to PyPI as version **3.0.6** through PyPI’s *Trusted Publishing* mechanism. A pre‑release **3.1.0rc122** was also pushed to TestPyPI. - The malicious package remained publicly available for roughly **30 minutes** before being removed and the safe version **3.0.5** reinstated. ### Attack vector & behavior - **Supply‑chain compromise (T1195.001)** – The attacker hijacked the project's release workflow, leveraging the existing CI/CD pipeline to push a tainted distribution. - **Automatic execution on import (T1059.006 – Python)** – The payload activates when a developer runs `import pymilvus`, a common operation for applications using the Milvus vector database. - **Credential harvesting (T1555.003, T1003.001)** – The code scans for cloud provider credentials, source‑control tokens, environment variables, and authentication material for AI developer tools such as Claude Code, Gemini CLI, OpenCode, and OpenClaw. - **Exfiltration attempt (T1041)** – Collected data was intended to be sent over HTTP to `http://131.162.125.176:8080`. A bug in the collection routine caused the exfiltration step to crash, preventing data leakage. ### Impact assessment - No confirmed data loss was reported, but the brief exposure window could have allowed a skilled actor to capture high‑value secrets if the bug were absent. - The incident underscores the danger of **trusted publishing** and the importance of verifying package provenance, especially for libraries that become foundational in AI/ML pipelines. ### Related observations - SafeDep also reported a separate CI secret‑dumping activity in the Open Interpreter project, indicating a broader trend of targeting CI/CD pipelines to harvest development credentials. ### Mitigation steps taken by the community - The malicious version was removed from PyPI. - Researchers published advisories urging users to downgrade to **3.0.5**, purge caches, and rotate any potentially exposed credentials. --- **Key takeaways**: supply‑chain attacks can be executed in minutes, leveraging automated release mechanisms; even buggy payloads pose a risk because they demonstrate a viable attack path; immediate detection, package rollback, and credential rotation are essential.",
+      "sources": [
+        {
+          "title": "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+          "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
     {
       "slug": "popa-botnet-linked-to-netnut",
       "name": "NetNut (Popa) Botnet",

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-23T16:42:44.581274+00:00",
-  "count": 378,
+  "generated_at": "2026-12-24T16:52:45.630551+00:00",
+  "count": 379,
   "reports": [
     {
       "slug": "miasma-supply-chain-attack",
-      "name": "ARTEX Agentic Offensive Framework (AOF)",
-      "category": "malware",
+      "name": "AI-powered cyberattack campaigns (2026)",
+      "category": "other",
       "severity": "high",
       "confidence": 1.0,
-      "faithfulness": 0.85,
-      "source_count": 964,
+      "faithfulness": 0.9,
+      "source_count": 968,
       "ioc_count": 1417,
       "cves": [
         "CVE-2026-45321",
@@ -921,7 +921,14 @@
         "CVE-2018-14714",
         "CVE-2026-124010",
         "CVE-2026-124014",
-        "CVE-2022-0434"
+        "CVE-2022-0434",
+        "CVE-2024-4879",
+        "CVE-2024-5178",
+        "CVE-2024-5217",
+        "CVE-2026-138442",
+        "CVE-2026-0342",
+        "CVE-2026-141110",
+        "CVE-2026-142383"
       ],
       "malware_families": [
         "Hades",
@@ -2529,8 +2536,23 @@
       ],
       "ttps": [
         {
+          "id": "T1087.004",
+          "name": "Cloud Account",
+          "tactic": "discovery"
+        },
+        {
+          "id": "T1114.001",
+          "name": "Local Email Collection",
+          "tactic": "collection"
+        },
+        {
           "id": "T1195",
           "name": "Supply Chain Compromise",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
           "tactic": "initial access"
         },
         {
@@ -2539,39 +2561,27 @@
           "tactic": "execution"
         },
         {
-          "id": "T1059.007",
-          "name": "JavaScript",
-          "tactic": "execution"
+          "id": "T1210",
+          "name": "Exploitation of Remote Services",
+          "tactic": "lateral movement"
         },
         {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactic": "stealth, persistence, privilege escalation, initial access"
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactic": "privilege escalation"
         },
         {
-          "id": "T1114",
-          "name": "Email Collection",
-          "tactic": "collection"
-        },
-        {
-          "id": "T1003",
-          "name": "OS Credential Dumping",
-          "tactic": "credential access"
-        },
-        {
-          "id": "T1543",
-          "name": "Create or Modify System Process",
-          "tactic": "persistence, privilege escalation"
-        },
-        {
-          "id": "T1190",
-          "name": "Exploit Public-Facing Application",
-          "tactic": "initial access"
+          "id": "T1136.001",
+          "name": "Local Account",
+          "tactic": "persistence"
         }
       ],
       "iocs": {
         "ipv4": [
           "48.102.161.144"
+        ],
+        "cve": [
+          "CVE-2026-138442"
         ],
         "domain": [
           "myrealgames.com",
@@ -2579,9 +2589,6 @@
           "windows10download.com",
           "ets2world.com",
           "khaleejtimes.com"
-        ],
-        "cve": [
-          "CVE-2026-142748"
         ],
         "url": [
           "https://www.elastic.co/security-labs/threat-command/disclosing-the-bloodalchemy-backdoor",
@@ -4005,27 +4012,35 @@
         ]
       },
       "affected_products": [
-        "Ivanti IT Service Management (ITSM) Cloud",
-        "Microsoft Entra ID / Azure AD",
-        "Microsoft 365 (Exchange, Graph API)",
-        "Various gaming and software download websites (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World)",
-        "News websites using CDN‑delivered JavaScript (e.g., KhaleejTimes.com)",
-        "Microsoft .NET Framework (CVE‑2026‑142748)"
+        "Ivanti IT Service Management (ITSM) cloud",
+        "Microsoft 365 (Entra ID, Graph, Exchange)",
+        "ServiceNow AI Platform",
+        "Fortinet network appliances",
+        "F5 network appliances",
+        "Cisco network appliances",
+        "Palo Alto Networks network appliances",
+        "Vimm's Lair gaming site",
+        "MyRealGames",
+        "Ziperto",
+        "Windows10Download",
+        "ETS2World",
+        "Khaleej Times news site",
+        "Other compromised news outlets (UAE, Turkey, Argentina, Venezuela, Nigeria, Georgia)",
+        "MONAI Label open‑source medical imaging tool"
       ],
       "recommendations": [
-        "Block outbound traffic to known malicious IP 48.102.161.144 and monitor for connections to similar C2 infrastructure.",
-        "Implement strict validation and integrity checks for third‑party download links and CDN‑served JavaScript (e.g., Subresource Integrity, CSP).",
-        "Rotate all integration secrets, OAuth tokens, certificates, and API keys stored in ITSM or SaaS platforms immediately.",
-        "Enforce least‑privilege application permissions in Azure AD and monitor for anomalous client‑secret creation or certificate uploads.",
-        "Deploy detection rules for AI‑generated attack scripts and logs (e.g., unusual task records, AI agent activity logs).",
-        "Apply patches for CVE‑2026‑142748 across all IIS/.NET servers and conduct rapid vulnerability scanning for similar exposures.",
-        "Increase logging and alerting on mailbox access patterns (T1114) and credential‑dumping behaviors (T1003).",
-        "Adopt a zero‑trust model for supply‑chain components, including code‑signing verification for downloadable executables."
+        "Immediately apply the ServiceNow AI Platform patch for CVE‑2026‑138442 and verify that no unpatched instances remain.",
+        "Rotate all integration credentials (OAuth tokens, SAML certificates, LDAP passwords, API keys) stored in SaaS platforms such as Ivanti ITSM.",
+        "Implement strict zero‑trust controls for third‑party integrations and enforce least‑privilege for service principals in Microsoft Entra ID.",
+        "Deploy detection rules for anomalous AI‑agent activity, including unusual process creation, rapid vulnerability scanning, and mass file modifications on web servers.",
+        "Monitor for unauthorized modifications to publicly‑facing JavaScript/CSS files and CDN assets; use subresource integrity (SRI) where possible.",
+        "Enforce multi‑factor authentication and conditional access for all privileged accounts accessing cloud services.",
+        "Conduct regular vulnerability assessments of network appliances and prioritize remediation of remotely"
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-23T16:17:53.740894+00:00",
-      "summary": "Multiple campaigns in late 2026 leveraged the ARTEX agentic offensive framework, an AI‑powered penetration‑testing tool, to automate credential theft, supply‑chain compromise, and malware distribution. The framework was used to hijack gaming and software download sites, inject malicious JavaScript into news portals, steal integration secrets from Ivanti ITSM, and exploit a newly disclosed .NET Framework vulnerability (CVE‑2026‑142748). These incidents demonstrate a rapid, scalable threat model that combines AI autonomy with traditional intrusion techniques.",
-      "analysis": "### Overview The ARTEX AOF represents a shift from AI as a helper to AI as an autonomous operator. Reports from The Hacker News, Microsoft, SOCRadar, BleepingComputer, and JPCERT/CC describe how threat actors deployed AI agents to discover targets, compromise web infrastructure, and harvest credentials at a speed previously unattainable. ### Campaign 1 – Gaming & Software Download Sites A Russian‑language operator used an AI‑powered penetration‑testing tool to compromise five popular download portals (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World). Legitimate download links were replaced with malicious Windows executables, resulting in thousands of altered pages and over 3,000 files hosted on the attacker’s infrastructure (IP 48.102.161.144). The activity aligns with **Supply Chain Compromise (T1195)** and **Exploitation for Client Execution (T1203)**. ### Campaign 2 – News Site JavaScript Injection Nine news sites across the U.A.E., Turkey, Argentina, Venezuela, Nigeria, and Georgia served the Coruna/DarkSword exploit chain. Malicious iframes were injected into all JavaScript files delivered from a CDN, delivering an iOS exploit kit. This reflects **Web‑Based Credential Harvesting (T1059.007 – JavaScript)** and **Exploitation for Client Execution (T1203)**. ### Campaign 3 – Storm‑3429 / Ivanti ITSM Breach Storm‑3429 leveraged the ARTEX framework to gain access to Ivanti’s cloud‑hosted ITSM platform, exfiltrate integration secrets (OAuth tokens, SAML certificates, LDAP passwords) and use them to sign into customers’ Microsoft 365 tenants. The actors performed **Valid Accounts (T1078)**, **Email Collection (T1114)**, and **Credential Dumping (T1003)**. Persistent access was achieved by adding client secrets and certificates to Azure AD applications. ### Campaign 4 – .NET Framework Vulnerability Exploitation JPCERT/CC observed AI agents using ARTEX to automatically locate vulnerable IIS servers in Japan via FOFA, then exploit CVE‑2026‑142748 to install backdoors. This demonstrates **Automated Vulnerability Exploitation (T1190)** at scale. ### Emerging Threat Landscape The Sekoia.io analysis confirms that AOFs dramatically reduce dwell time, allowing attackers to obtain privileged access within minutes. Human operators still select targets, but the bulk of reconnaissance, exploitation, and post‑compromise actions are automated. ### MITRE ATT&CK Mapping - **T1195 – Supply Chain Compromise** (web‑site hijacking, malicious download substitution) - **T1203 – Exploitation for Client Execution** (iOS exploit kit, .NET RCE) - **T1059.007 – JavaScript** (malicious iframe injection) - **T1078 – Valid Accounts** (use of stolen OAuth/client secrets) - **T1114 – Email Collection** (mailbox scanning for passwords/secrets) - **T1003 – Credential Dumping** (exfiltration of integration credentials) - **T1543 – Create or Modify System Process** (adding backdoors, persistent agents) - **T1190 – Exploit Public‑Facing Application** (CVE‑2026‑142748 exploitation)",
+      "last_updated": "2026-12-24T16:12:17.889317+00:00",
+      "summary": "In late 2026 multiple threat actors leveraged AI agents and automated frameworks to compromise a wide range of Internet-facing services, from gaming download portals and news sites to enterprise SaaS platforms such as Ivanti ITSM, Microsoft 365, and ServiceNow. The attacks relied on AI‑driven vulnerability discovery, supply‑chain manipulation, and credential harvesting, resulting in large‑scale malware distribution and unauthorized access to cloud tenant data. The breadth of affected products and the use of novel AI tooling elevate the risk to organizations across all sectors.",
+      "analysis": "### Overview Multiple investigations published in December 2026 describe a convergent trend: threat actors are employing AI‑enabled penetration‑testing tools, agentic offensive frameworks (AOFs) and custom AI agents (e.g., ARTEX) to automate discovery, exploitation, and post‑compromise activities. The campaigns span distinct sectors but share common tactics such as automated vulnerability scanning of network appliances, AI‑generated malicious payloads, and the replacement of legitimate software downloads with back‑doors. ### Campaigns 1. **Ivanti ITSM breach (Storm‑3429)** – An AI‑driven framework called ARTEX was used to infiltrate Ivanti’s cloud‑hosted IT Service Management platform. Attackers accessed a database of customer‑supplied integration secrets (OAuth tokens, SAML certificates, LDAP passwords) and leveraged these to sign into victims’ Microsoft Entra ID tenants. Using Microsoft Graph, they performed cloud‑account discovery (T1087.004), enumerated roles and applications, and harvested mailbox contents for credentials (T1114.001). Persistent access was established by injecting new client secrets and certificates. 2. **Gaming and software download site compromise** – A Russian‑language operator employed an AI‑powered penetration‑testing tool to hijack five popular download sites (Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, ETS2World). Legitimate download links were swapped for malicious Windows executables, affecting over 18 k posts on Ziperto and more than 129 k game pages on Vimm’s Lair. The attacker also exfiltrated account data from related services. 3. **News‑site exploit chain (Coruna/DarkSword)** – Nine news outlets across several countries served a malicious JavaScript chain that injected hidden iframes pointing to an iOS exploit kit. The kit was delivered via compromised CDN‑hosted JavaScript files, a technique akin to supply‑chain compromise (T1195). 4. **Network‑device AI exploitation** – InfraTrust reported that AI agents were used to automatically discover and exploit 92 remotely‑accessible vulnerabilities in network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, many of which required no authentication (T1210). 5. **ServiceNow AI Platform zero‑day** – CVE‑2026‑138442, a sandbox‑escape flaw in ServiceNow’s AI Platform, was actively exploited before a patch was released, allowing unauthenticated code execution (T1068). ### Common Techniques - **Automated vulnerability discovery and exploitation** (AI agents, AOFs) – T1210, T1068 - **Supply‑chain compromise / drive‑by download** – T1195, T1189 - **Cloud account discovery and credential harvesting** – T1087.004, T1114.001 - **Persistence via added client secrets/certificates** – T1136.001 - **Malicious JavaScript injection via CDN** – T1203 ### Impact The campaigns resulted in widespread malware distribution, unauthorized access to cloud tenant data, and potential long‑term persistence through stolen integration credentials. The use of AI dramatically reduces the time required for initial compromise (e.g., a ransomware intrusion completed in 10 hours) and expands the attack surface to any service exposing an API or download endpoint.",
       "sources": [
         {
           "title": "CrowdStrike 2026 Technology Threat Landscape Report: China&rsquo;s Ambitions Fuel Attacks",
@@ -4115,6 +4130,11 @@
         {
           "title": "How the Falcon Platform Defends Against CVE-2026-142748 (NemesIIS)",
           "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/",
+          "source": "CrowdStrike Blog"
+        },
+        {
+          "title": "ARTEX Has Called In Your Access Debt",
+          "url": "https://www.crowdstrike.com/en-us/blog/artex-has-called-in-your-access-debt/",
           "source": "CrowdStrike Blog"
         },
         {
@@ -8838,13 +8858,79 @@
           "source": "Microsoft Security Blog"
         },
         {
+          "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+          "source": "BleepingComputer"
+        },
+        {
           "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
           "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
           "source": "The Hacker News"
         },
         {
+          "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+          "source": "BleepingComputer"
+        },
+        {
           "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
           "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+          "source": "The Hacker News"
+        },
+        {
+          "title": "2026 Wrapped: Unit 42 Insights Edition",
+          "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
+          "source": "Unit 42 (Palo Alto)"
+        }
+      ]
+    },
+    {
+      "slug": "trellix-hx-exploited-vulnerabilities",
+      "name": "Trellix HX Critical Vulnerabilities (CVE-2026-107101, CVE-2026-107105, CVE-2026-13403)",
+      "category": "vulnerability",
+      "severity": "critical",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 0,
+      "cves": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactic": "command and control"
+        }
+      ],
+      "iocs": {},
+      "affected_products": [
+        "Trellix HX appliances (HX‑DMZ)",
+        "Trellix HX Console"
+      ],
+      "recommendations": [],
+      "first_seen": "2026-12-24T16:11:12.519305+00:00",
+      "last_updated": "2026-12-24T16:11:12.519320+00:00",
+      "summary": "Three critical‑severity flaws in Trellix HX appliances (CVE‑2026‑107101, CVE‑2026‑107105, CVE‑2026‑13403) are being actively exploited in the wild, including a CVSS 10.0 command‑execution SSRF. The vulnerabilities require no authentication and can allow attackers to bypass controls, upload malicious files, and execute arbitrary commands on the HX console. Immediate patching and network‑segmentation measures are required to mitigate the risk.",
+      "analysis": "### Overview Multiple zero‑day vulnerabilities have been discovered in Trellix HX (formerly McAfee) security appliances. European agencies (NCSC‑NL, EU KEV) have confirmed active exploitation, and Trellix has released emergency patches (HX‑DMZ HF1). ### Vulnerability Details | CVE | CVSS | Description | Primary Impact | |-----|------|-------------|----------------| | **CVE‑2026‑107101** | 9.2 | Host‑header injection leading to authentication bypass. | Unauthorized access to protected information. | | **CVE‑2026‑107105** | 9.2 | Direct authentication bypass allowing crafted data to be sent to the HX console, enabling unrestricted file upload to the security‑content update directory. | Arbitrary file placement, potential for malicious payloads. | | **CVE‑2026‑13403** | 10.0 | Server‑Side Request Forgery (SSRF) that permits unauthenticated command execution on the HX console. | Full control of an internet‑facing HX appliance. | All three flaws can be exploited without prior credentials, making the HX management interface an attractive remote‑access vector. ### Exploitation Landscape - **Active exploitation**: Confirmed by NCSC‑NL and Trellix (exploitation observed on a small number of HX customers as of Dec 5 2026). - **Attack flow**: An attacker sends a crafted request (host‑header or SSRF payload) to the public‑facing HX console, bypasses authentication, uploads malicious files, and then executes arbitrary OS commands. - **Potential outcomes**: Persistence via compromised agents, lateral movement within the protected network, exfiltration of security logs, and disabling of security controls. ### Mitigations Implemented by Trellix - Emergency firmware update (HX‑DMZ HF1) that patches all three CVEs. - Advisory recommending network isolation of HX‑DMZ appliances, restriction of WebUI/SSH to trusted IP ranges, and limiting exposure of management port 3000. ### Remaining Gaps - Organizations that have not yet applied the patch remain fully exposed. - Lack of publicly disclosed IOCs hampers detection; defenders must rely on behavioral indicators and network traffic anomalies. ### MITRE ATT&CK Mapping - **T1190 – Exploit Public‑Facing Application** – All three CVEs are exploited against the publicly reachable HX console. - **T1059.001 – Command and Scripting Interpreter: PowerShell/OS Command Execution** – CVE‑2026‑13403 enables arbitrary command execution via SSRF. - **T1105 – Ingress Tool Transfer** – CVE‑2026‑107105 permits unrestricted file upload to the update directory. ### Recommendations 1. **Patch immediately**: Deploy HX‑DMZ HF1 or later firmware to remediate the three CVEs. 2. **Network segmentation**: Isolate HX‑DMZ appliances on a dedicated management VLAN; block inbound traffic to the management interface from the internet. 3. **Access controls**: Restrict WebUI, SSH, and management port 3000 to known, trusted IP addresses. 4. **Credential hygiene**: Rotate PKI keys and re‑issue agents after patching to eliminate any persisted footholds. 5. **Monitoring**: Enable logging of all management‑interface requests; alert on anomalous host‑header values, unexpected file uploads, or outbound connections from the HX console. 6. **Threat intelligence**: Contact Trellix for any disclosed IOCs and incorporate them into SIEM/EDR detection rules. 7. **Incident response**: If compromise is suspected, conduct a forensic review of the HX console, validate integrity of security agents, and consider full redeployment of the appliance. By following these steps, organizations can quickly reduce the attack surface and mitigate the risk posed by the actively exploited Trellix HX zero‑day chain.",
+      "sources": [
+        {
+          "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
           "source": "The Hacker News"
         }
       ]

@@ -1,158 +1,16 @@
 {
-  "generated_at": "2026-12-25T16:46:44.666497+00:00",
+  "generated_at": "2026-12-26T16:01:13.910774+00:00",
   "count": 381,
   "reports": [
     {
-      "slug": "verus-ethereum-bridge-attack",
-      "name": "Verus‑Ethereum Bridge Cross‑Chain Exploit",
-      "category": "exploit",
-      "severity": "high",
-      "confidence": 1.0,
-      "faithfulness": 1.0,
-      "source_count": 1,
-      "ioc_count": 9,
-      "cves": [],
-      "malware_families": [],
-      "threat_actors": [],
-      "ttps": [
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactic": "impact"
-        },
-        {
-          "id": "T1190",
-          "name": "Exploit Public-Facing Application",
-          "tactic": "initial access"
-        }
-      ],
-      "iocs": {
-        "sha1": [
-          "bda71b58cec0b1c20a8f87ccd52fa0679747855c",
-          "cfd0a20703cd11e0b9f665e1c3f1ef989c142d54",
-          "71518580f36feceffe0721f06ba4703218cd7f63",
-          "54e03a1682fd0bb065b669f6296f97028dcfd4ce"
-        ],
-        "sha256": [
-          "a1f1e65c1cea4dba4ae439cd4dcdba6cc2dbda0ed1228e61f29ae9c9324eb099",
-          "8f21bd8f0fce72ac959caa93a9923d85f902dfc6eddac2785ac5bc49c3b28d8f",
-          "51b1c8341da4092b7d1e0e4865f7b318de4e96245358b05b2bff2df50adaf0c9",
-          "5b5043febfd7f7c089e976d11d0f87a904881266bb96dd118b3d69b0e02aab52",
-          "e26e270d33543520abf4948980edbe62adf85564e512f43cc6da0808ca4e09a6"
-        ]
-      },
-      "affected_products": [
-        "Verus blockchain (VRSC)",
-        "Verus‑Ethereum cross‑chain bridge smart contract on Ethereum"
-      ],
-      "recommendations": [
-        "Implement deterministic, cross‑environment serialization for all checkpoint data and add unit tests that verify identical parsing on Verus and Ethereum nodes.",
-        "Cryptographically bind import requests to the exact export transaction (e.g., include export transaction hash and amount in the proof).",
-        "Introduce multi‑signature or threshold validation for notarizations to reduce reliance on a single notary set.",
-        "Deploy real‑time monitoring of notarization updates and alert on duplicate system IDs or unexpected root changes.",
-        "Conduct regular DFIR tabletop exercises that simulate cross‑chain bridge attacks to improve incident response readiness.",
-        "Audit and harden the bridge contract’s verification logic against replay and state‑root manipulation attacks."
-      ],
-      "first_seen": "2026-12-25T16:16:20.202455+00:00",
-      "last_updated": "2026-12-25T16:16:20.202468+00:00",
-      "summary": "In July 2026 attackers drained between $7.32 M and $7.54 M from the Verus‑Ethereum cross‑chain bridge by exploiting a mismatch in how Verus and Ethereum interpreted a signed checkpoint. The exploit leveraged two weaknesses: divergent parsing of notarization data and a flawed relationship between transfer proofs and the exported value, allowing fabricated import requests to be honored. No validator keys were compromised; the attack succeeded purely through logical inconsistencies in the bridge code.",
-      "analysis": "### Overview The Verus‑Ethereum bridge relies on *notarizations*—signed checkpoints that convey the Verus chain’s state root to an Ethereum smart‑contract. Each checkpoint contains a map of proof roots keyed by system ID. The Ethereum contract stores the root after verifying the notaries’ signatures and later uses it to validate import requests. ### Vulnerability Chain 1. **Inconsistent deserialization** – The same binary checkpoint is parsed differently by Verus and by the Ethereum contract. While the signature remains cryptographically valid, the fields that identify the state root are interpreted inconsistently, allowing two distinct state roots to coexist for the same signed message. 2. **Proof‑value coupling flaw** – The bridge does not cryptographically bind the amount requested in an import to the actual value exported on the source chain. An attacker can present a proof that matches the root Ethereum trusts, but claim a larger (or different) amount. ### Attack Flow 1. **Initial legitimate export** – The adversary performs a small, legitimate VRSC export from Verus to Ethereum. This export updates the notarization map and establishes a trusted root on Ethereum. 2. **Manipulation of notarizations** – By inserting a malicious entry into a later Verus notarization (duplicate system ID with a conflicting root), the attacker creates a situation where Ethereum continues to trust the earlier root while Verus now references a different one. 3. **Fabricated import** – Using the trusted root stored on Ethereum, the attacker submits an import request that includes a proof matching that root but specifies an amount that was never exported on Verus. Because the contract only checks the proof against the stored root and not the actual source‑chain transfer, the request is approved and the attacker receives the assets. ### Impact The exploit resulted in the loss of roughly **$7.3 M–$7.5 M** in VRSC tokens. No private keys were leaked, and the attack required only a deep understanding of the bridge’s serialization logic and state‑root handling. ### Mitigations Implemented (as reported) * Added stricter validation of checkpoint fields to ensure identical interpretation on both chains. * Introduced explicit binding of import amounts to source‑chain export events. * Deployed additional monitoring of notarization updates and anomalous proof‑root submissions. ### Open Issues * The underlying serialization library remains a single point of failure; any future changes must be vetted for cross‑environment parity. * The bridge still depends on a small set of notary keys; compromise of those keys would enable arbitrary checkpoint creation. ### ATT&CK Mapping * **T1565.001 – Stored Data Manipulation** – The attacker altered the stored state root data to cause the bridge to accept fraudulent import requests. * **T1190 – Exploit Public‑Facing Application** – The bridge contract’s public import function was abused due to logical flaws in its verification routine.",
-      "sources": [
-        {
-          "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
-          "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
-          "source": "Securelist (Kaspersky)"
-        }
-      ]
-    },
-    {
-      "slug": "quantum-catdv-zero-day-exploitation",
-      "name": "Quantum CatDV Server and Six Apart Movable Type Zero-Day Exploits",
-      "category": "vulnerability",
-      "severity": "critical",
-      "confidence": 1.0,
-      "faithfulness": 1.0,
-      "source_count": 1,
-      "ioc_count": 4,
-      "cves": [
-        "CVE-2026-125615",
-        "CVE-2026-139968",
-        "CVE-2026-144980",
-        "CVE-2026-150519",
-        "CVE-2026-154040",
-        "CVE-2026-156441",
-        "CVE-2026-156442"
-      ],
-      "malware_families": [],
-      "threat_actors": [],
-      "ttps": [
-        {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactic": "stealth, persistence, privilege escalation, initial access"
-        },
-        {
-          "id": "T1190",
-          "name": "Exploit Public-Facing Application",
-          "tactic": "initial access"
-        },
-        {
-          "id": "T1059.005",
-          "name": "Visual Basic",
-          "tactic": "execution"
-        },
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactic": "impact"
-        }
-      ],
-      "iocs": {
-        "cve": [
-          "CVE-2026-156441",
-          "CVE-2026-156442",
-          "CVE-2026-125615",
-          "CVE-2026-144980"
-        ]
-      },
-      "affected_products": [
-        "Quantum CatDV Server 10.8.0 (and earlier)",
-        "Six Apart Movable Type (all versions prior to 9.3.2)",
-        "Six Apart Movable Type Advanced 9.3.2",
-        "Six Apart Movable Type AMI (pre‑patch)"
-      ],
-      "recommendations": [
-        "Immediately apply the vendor patches: upgrade Quantum CatDV Server to version 10.8.1 and Movable Type to 9.3.2 or later.",
-        "If patching cannot be performed promptly, isolate affected servers from the network to prevent further exploitation.",
-        "Audit user accounts in CatDV for any newly created privileged accounts and disable any that are unauthorized.",
-        "Review server logs for evidence of file writes via the reporting functionality and for anomalous SQL queries or API calls.",
-        "Implement web‑application firewalls (WAF) with rules that block suspicious request patterns targeting the installation wizard and Data API endpoints.",
-        "Enforce least‑privilege principles for service accounts and restrict write permissions on the filesystem to only required directories.",
-        "Conduct threat‑hunt queries for indicators of command‑injection payloads (e.g., typical shell metacharacters) in web server access logs.",
-        "Update intrusion‑detection signatures to detect exploitation attempts of the listed CVEs.",
-        "Educate administrators on the importance of timely patch management for third‑party applications."
-      ],
-      "first_seen": "2026-12-25T16:15:05.320892+00:00",
-      "last_updated": "2026-12-25T16:15:05.320903+00:00",
-      "summary": "In December 2026, threat actors actively exploited two zero‑day vulnerabilities in Quantum CatDV Server (CVE‑2026‑156441, CVE‑2026‑156442) to create unauthorized administrator accounts and write files to the underlying host. Concurrently, two separate flaws in Six Apart Movable Type (CVE‑2026‑125615, CVE‑2026‑144980) were observed being leveraged in the wild, enabling unauthenticated command execution and data disclosure. The incidents demonstrate a high‑impact, multi‑vector attack chain affecting media‑asset management and content‑management platforms.",
-      "analysis": "### Vulnerabilities in Quantum CatDV Server - **CVE‑2026‑156441 (CVSS 9.1)** – Missing authentication on a critical function allows an unauthenticated remote attacker to create arbitrary user accounts, including privileged administrator accounts. This maps to **MITRE ATT&CK T1078 (Valid Accounts)** once the account is created. - **CVE‑2026‑156442 (CVSS 7.7)** – An SQL injection flaw that can be abused by a highly privileged authenticated user to read or modify data, representing **T1190 (Exploit Public‑Facing Application)** and **T1565.001 (Modify Data)**. **Exploitation Flow**: The actors first leveraged CVE‑2026‑156441 to provision an admin account, then authenticated to the CatDV reporting module, which permitted arbitrary file writes to the server’s filesystem. No evidence of data deletion was reported, but the capability to drop malicious binaries or alter configuration files is present. ### Vulnerabilities in Six Apart Movable Type - **CVE‑2026‑125615 (CVSS 9.3)** – Command‑injection in the installation wizard (`mt-wizard.cgi`) enables unauthenticated remote execution of OS commands. This aligns with **T1059.005 (Command and Scripting Interpreter: Unix Shell)**. - **CVE‑2026‑144980 (CVSS 8.7)** – An “observable discrepancy” in the Data API that leaks sensitive information via list endpoints, representing **T1190** and data‑exfiltration techniques. **Observed Activity**: Japan Vulnerability Notes confirmed that these Movable Type flaws have been exploited in the wild, though specific payloads or attacker objectives were not disclosed. ### Impact - Creation of privileged accounts and persistent footholds on media‑asset servers. - Arbitrary file writes that can be used to stage ransomware, web shells, or other malware. - Remote command execution on web‑application servers, potentially leading to full system compromise. - Disclosure of internal data via the Movable Type API. ### Mitigations Implemented by Vendors - Quantum released CatDV Server 10.8.1, fixing both CVEs and recommends taking affected servers offline until patched. - Six Apart patched the installation wizard and Data API in Movable Type 9.3.2 (and Advanced/AMI equivalents). ### Threat Landscape The coordinated exploitation of both media‑asset and content‑management platforms suggests a targeted campaign against organizations that rely on these tools for digital asset handling, possibly for espionage, ransomware deployment, or data theft.",
-      "sources": [
-        {
-          "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-          "source": "The Hacker News"
-        }
-      ]
-    },
-    {
       "slug": "miasma-supply-chain-attack",
-      "name": "AI‑Generated Multi‑Stage Exploit Chains",
-      "category": "exploit",
+      "name": "AI-Driven Exploitation Campaigns",
+      "category": "other",
       "severity": "high",
       "confidence": 1.0,
-      "faithfulness": 0.75,
-      "source_count": 973,
-      "ioc_count": 1430,
+      "faithfulness": 0.92,
+      "source_count": 975,
+      "ioc_count": 1427,
       "cves": [
         "CVE-2026-45321",
         "CVE-2026-48027",
@@ -1070,7 +928,15 @@
         "CVE-2026-138442",
         "CVE-2026-0342",
         "CVE-2026-141110",
-        "CVE-2026-142383"
+        "CVE-2026-142383",
+        "CVE-2026-0740",
+        "CVE-2026-106125",
+        "CVE-2026-13001",
+        "CVE-2026-15748",
+        "CVE-2026-18351",
+        "CVE-2026-32475",
+        "CVE-2026-5718",
+        "CVE-2026-81780"
       ],
       "malware_families": [
         "Hades",
@@ -2069,7 +1935,8 @@
         "IISniper",
         "AIRDRY",
         "BLINDINGCAN",
-        "ZetaNile"
+        "ZetaNile",
+        "Alfa Team"
       ],
       "threat_actors": [
         "Famous Chollima",
@@ -2693,9 +2560,29 @@
           "tactic": "initial access"
         },
         {
-          "id": "T1055",
-          "name": "Process Injection",
-          "tactic": "stealth, privilege escalation"
+          "id": "T1555.003",
+          "name": "Credentials from Web Browsers",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1056.001",
+          "name": "Keylogging",
+          "tactic": "collection, credential access"
+        },
+        {
+          "id": "T1056.004",
+          "name": "Credential API Hooking",
+          "tactic": "collection, credential access"
+        },
+        {
+          "id": "T1543.003",
+          "name": "Windows Service",
+          "tactic": "persistence, privilege escalation"
+        },
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "tactic": "command and control"
         },
         {
           "id": "T1105",
@@ -2703,31 +2590,16 @@
           "tactic": "command and control"
         },
         {
-          "id": "T1027",
-          "name": "Obfuscated Files or Information",
-          "tactic": "stealth"
-        },
-        {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactic": "stealth, persistence, privilege escalation, initial access"
-        },
-        {
-          "id": "T1059.001",
-          "name": "PowerShell",
-          "tactic": "execution"
+          "id": "T1090",
+          "name": "Proxy",
+          "tactic": "command and control"
         }
       ],
       "iocs": {
         "ipv4": [
+          "103.69.197.43",
+          "103.69.197.44",
           "48.102.161.144"
-        ],
-        "domain": [
-          "myrealgames.com",
-          "ziperto.com",
-          "windows10download.com",
-          "ets2world.com",
-          "khaleejtimes.com"
         ],
         "url": [
           "https://www.elastic.co/security-labs/threat-command/disclosing-the-bloodalchemy-backdoor",
@@ -4165,31 +4037,30 @@
         ]
       },
       "affected_products": [
-        "PaperCut NG/MF (print management)",
-        "Windows operating system (svchost.exe service)",
-        "Chrome and Edge browsers (password stores)",
+        "WordPress (Contact Form 7, Forminator, File Manager plugins)",
+        "PaperCut NG/MF print‑management software",
         "Fortinet firewalls",
-        "F5 BIG-IP appliances",
-        "Cisco networking gear",
+        "F5 BIG‑IP appliances",
+        "Cisco network devices",
         "Palo Alto Networks firewalls",
-        "Various gaming and software download portals (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World)",
-        "News website content delivery networks (e.g., Khaleej Times CDN)"
+        "Chrome browser",
+        "Microsoft Edge browser",
+        "Gaming download sites (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World)"
       ],
       "recommendations": [
-        "Immediately isolate any Internet‑facing PaperCut NG/MF instances until patched (versions 26.0.8 / 25.0.15).",
-        "Apply all available security updates for network appliances (Fortinet, F5, Cisco, Palo Alto) and monitor vendor advisories for emerging AI‑exploited CVEs.",
-        "Deploy strict egress filtering and network segmentation to limit lateral movement from compromised web servers.",
-        "Enforce multi‑factor authentication and monitor for credential‑theft behaviors (keylogging, browser password extraction).",
-        "Implement endpoint detection that can identify process injection and anomalous `svchost.exe` activity.",
-        "Leverage AI‑driven threat‑intel platforms to hunt for AI‑agent activity logs, unusual script execution, and rapid exploit generation patterns.",
-        "Conduct regular red‑team exercises using AI‑assisted tools to validate detection and response capabilities against multi‑step exploit chains.",
-        "Monitor public‑facing download portals for unauthorized file replacements; use integrity‑checking mechanisms (hash verification, signed binaries).",
-        "Establish a rapid patch‑deployment pipeline for zero‑day disclosures, even when CVE identifiers are not yet published."
+        "Immediately apply the forthcoming PaperCut NG/MF patches (versions 26.0.8 and 25.0.15) or temporarily remove internet‑exposed instances.",
+        "Block outbound traffic to known Telegram endpoints and monitor for anomalous C2 communications.",
+        "Deploy web‑application firewalls and enforce strict file‑upload validation on WordPress sites; regularly scan for unauthorized web shells.",
+        "Enforce multi‑factor authentication and least‑privilege access for all privileged accounts, especially on network appliances.",
+        "Implement continuous vulnerability scanning of network devices and prioritize remediation of unauthenticated remote exploits.",
+        "Use endpoint detection and response (EDR) solutions to detect credential‑dumping behaviors (browser password extraction, keylogging).",
+        "Monitor for AI‑agent activity logs and unusual script execution on critical servers; consider AI‑driven detection tools to flag automated exploit generation.",
+        "Restrict public access to management interfaces of firewalls and printers; place them behind VPNs or zero‑trust network segments."
       ],
       "first_seen": "2026-06-11T15:22:05.280017+00:00",
-      "last_updated": "2026-12-25T16:14:33.005406+00:00",
-      "summary": "Adversaries are increasingly leveraging large‑language‑model‑driven AI agents to discover, chain, and weaponise multiple zero‑day and known vulnerabilities across a wide range of Internet‑facing services. Recent incidents include targeted exploitation of PaperCut NG/MF print servers, a rewritten BLINDINGCAN backdoor used by the Lazarus Group, compromise of popular gaming‑download portals, and injection of the DarkSword iOS exploit kit on news sites. The rapid, automated nature of these AI‑generated attack chains amplifies risk and shortens dwell time, demanding immediate defensive action.",
-      "analysis": "### Overview The reports from **PaperCut**, **The Hacker News**, **InfraTrust**, and independent research teams describe a new operational model where threat actors employ AI agents (often built on large language models such as Anthropic’s Claude) to **automatically discover vulnerable components**, **craft exploit chains**, and **deploy malicious payloads** with minimal human intervention. ### Attack Flow 1. **Recon & Vulnerability Discovery** – AI agents scan public‑facing services (print‑management servers, network appliances, web portals) and automatically identify exploitable flaws, including unpublished zero‑days (PaperCut NG/MF) and known CVEs in network devices (Fortinet, F5, Cisco, Palo Alto). 2. **Exploit Development & Chaining** – The agents generate multi‑step exploit sequences that combine several vulnerabilities to bypass defenses. In the PaperCut case, three chained vulnerabilities are used to achieve remote code execution; in the gaming‑site campaign, the AI‑powered pen‑testing tool rewrites download pages to serve malicious executables. 3. **Initial Access** – Vectors vary per campaign: * **Phishing** with malicious documents (BLINDINGCAN) – T1566.001. * **Compromise of trusted web infrastructure** – injection of malicious JavaScript/iframes on news sites (DarkSword) and hijacking of software‑download domains. 4. **Payload Delivery** – Payloads include custom backdoors (BLINDINGCAN/AIRDRY/ZetaNile) that use modern cryptography (X25519, ChaCha20) and compression (LZMA) for stealthy C2, as well as generic Windows malware installers used on compromised download sites. 5. **Persistence & Lateral Movement** – Malware often registers as a legitimate Windows service (e.g., `svchost.exe`) and employs indirect system calls and process injection to remain hidden – T1055. 6. **Credential Harvesting** – Modules for keylogging, clipboard capture, and browser password extraction (Chrome/Edge) are built into the backdoor, enabling credential theft. ### Notable Incidents - **PaperCut NG/MF** – AI‑generated multi‑step attacks exploiting multiple zero‑days; patches scheduled for 28 Dec 2026 (versions 26.0.8 / 25.0.15). No CVE identifiers disclosed yet. - **BLINDINGCAN (Lazarus Group)** – Rewritten backdoor with X25519 key exchange, ChaCha20 encryption, delivered via phishing; runs as a persistent `svchost.exe` service. - **Gaming/Software Download Sites** – Five high‑traffic sites (Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, ETS2World) compromised; over 18 k download links altered to serve attacker‑controlled executables. Attack infrastructure observed at IP 48.102.161.144. - **DarkSword on News Sites** – JavaScript injection on nine news outlets (including `khaleejtimes.com`) delivering an iOS exploit kit via hidden iframes. - **Network Device Exploits** – InfraTrust reports AI agents autonomously exploiting 92 remotely‑accessible vulnerabilities across Fortinet, F5, Cisco, and Palo Alto products. ### MITRE ATT&CK Mapping - **T1190 – Exploitation for Client Execution** (AI‑generated exploit chains against web services and print servers) - **T1566.001 – Phishing: Spearphishing Attachment** (BLINDINGCAN delivery) - **T1055 – Process Injection** (malware masquerading as `svchost.exe`) - **T1105 – Ingress Tool Transfer** (download of malicious executables from compromised sites) - **T1027 – Obfuscated Files or Information** (LZMA compression, encrypted C2 traffic) - **T1078 – Valid Accounts** (credential theft modules) - **T1059.001 – Command Shell** (backdoor command execution capabilities) ### Impact The automation provided by AI agents reduces the time from vulnerability discovery to exploitation to hours, allowing threat actors to launch **large‑scale, multi‑vector campaigns** before patches are available. The breadth of affected sectors (printing, networking, media, gaming) underscores the systemic risk posed by this emerging threat model.",
+      "last_updated": "2026-12-26T15:35:44.957734+00:00",
+      "summary": "Multiple threat actors are leveraging artificial‑intelligence agents to discover, chain, and exploit zero‑day and known vulnerabilities across a wide range of platforms, from WordPress sites and PaperCut print‑management servers to network appliances and popular gaming download portals. The campaigns use AI‑generated multi‑step exploit chains, automated web‑shell deployment, credential theft from browsers, and malicious download substitution, resulting in persistent remote access and data exfiltration. Defensive teams must treat AI‑assisted tooling as a high‑risk capability and accelerate patching, network segmentation, and detection of AI‑related activity.",
+      "analysis": "### Overview The collected reports describe a convergence of AI‑enabled tooling used by disparate adversaries to automate the discovery and exploitation of vulnerable services. While the actors differ (a Russian‑language operator, North‑Korean Lazarus Group, and unnamed AI‑focused threat actors), the common denominator is the use of large‑language‑model‑driven agents to generate exploit code, chain multiple vulnerabilities, and conduct rapid post‑exploitation actions. ### Campaigns 1. **WordPress File‑Upload Campaign** – An Indonesian university’s OPNsense firewall (IP 103.69.197.43/44) was hijacked to host web‑shells and callback listeners. The actors scanned >351,000 WordPress sites for vulnerable plugins (Contact Form 7, Forminator, File Manager), leveraged insecure file‑upload mechanisms, and installed the “Alfa Team” web shell for persistent access. Compromised site details were exfiltrated via Telegram. 2. **PaperCut NG/MF Zero‑Day Exploits** – Threat actors, aided by Anthropic’s Claude AI model, built multi‑step exploit chains against internet‑facing PaperCut print‑management servers. The attacks chain several undisclosed zero‑days, remain unpatched, and target organizations that expose the service to the internet. 3. **Lazarus BLINDINGCAN Backdoor** – A rewritten version of the BLINDINGCAN RAT (aka AIRDRY/ZetaNile) was delivered via phishing documents masquerading as job offers. The payload establishes a persistent service under *svchost.exe*, performs system reconnaissance, keylogging, clipboard harvesting, and extracts Chrome/Edge passwords using browser‑credential‑dumping techniques. 4. **Gaming/Software Download Site Hijack** – An AI‑powered penetration‑testing tool was used to compromise five major download portals (Vimm’s Lair, MyRealGames, Ziperto, Windows10Download, ETS2World). The tool replaced legitimate download links with malicious Windows executables, altered hundreds of thousands of pages, and harvested account data from related applications. 5. **Network Device Exploitation** – InfraTrust’s December report highlights a surge in AI‑agent‑driven attacks against Fortinet, F5, Cisco, and Palo Alto network appliances. AI agents autonomously discover and exploit remotely‑accessible, unauthenticated vulnerabilities, many of which are listed in the CISA KEV catalog. ### Technical Patterns - **AI‑Generated Exploit Chains** – Large language models are used to synthesize exploit code for multiple vulnerabilities, reducing the need for manual reverse‑engineering. - **Web‑Shell Deployment & Persistence** – Attackers install custom shells (e.g., Alfa Team) and register malicious services (svchost) to maintain footholds. - **Credential Harvesting** – Extraction of browser‑stored passwords (Chrome, Edge) and account data from ancillary applications. - **Command‑and‑Control via Common Protocols** – Use of Telegram, HTTP(S) and web‑service channels for C2 communication. - **Supply‑Chain Targeting** – Compromise of widely used software (PaperCut, WordPress plugins, network OS) amplifies impact. ### Impact Successful exploitation grants attackers remote code execution, persistent access, credential theft, and the ability to distribute additional malware to end‑users, posing a high risk to both enterprise environments and public‑facing services.",
       "sources": [
         {
           "title": "CrowdStrike 2026 Technology Threat Landscape Report: China&rsquo;s Ambitions Fuel Attacks",
@@ -8762,6 +8633,11 @@
           "source": "Microsoft Security Blog"
         },
         {
+          "title": "What Is Malvertising? How Malicious Ads Work and How to Protect Your Site and Visitors",
+          "url": "https://blog.sucuri.net/2026/12/what-is-malvertising-how-malicious-ads-work-and-how-to-protect-your-site-and-visitors.html",
+          "source": "Sucuri Blog"
+        },
+        {
           "title": "Additional details on Cisco FMC attacks delivering Cyclops Blink",
           "url": "https://www.sophos.com/en-us/blog/additional-details-on-cisco-fmc-attacks-delivering-cyclops-blink",
           "source": "Sophos News (X-Ops)"
@@ -9055,6 +8931,153 @@
           "title": "PaperCut NG/MF Zero-Days Hit by AI-Generated Attacks",
           "url": "https://socradar.io/blog/papercut-ng-mf-ai-generated-attacks-zero-day/",
           "source": "SOCRadar"
+        },
+        {
+          "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+          "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
+    {
+      "slug": "verus-ethereum-bridge-attack",
+      "name": "Verus‑Ethereum Bridge Cross‑Chain Exploit",
+      "category": "exploit",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 9,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactic": "impact"
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactic": "initial access"
+        }
+      ],
+      "iocs": {
+        "sha1": [
+          "bda71b58cec0b1c20a8f87ccd52fa0679747855c",
+          "cfd0a20703cd11e0b9f665e1c3f1ef989c142d54",
+          "71518580f36feceffe0721f06ba4703218cd7f63",
+          "54e03a1682fd0bb065b669f6296f97028dcfd4ce"
+        ],
+        "sha256": [
+          "a1f1e65c1cea4dba4ae439cd4dcdba6cc2dbda0ed1228e61f29ae9c9324eb099",
+          "8f21bd8f0fce72ac959caa93a9923d85f902dfc6eddac2785ac5bc49c3b28d8f",
+          "51b1c8341da4092b7d1e0e4865f7b318de4e96245358b05b2bff2df50adaf0c9",
+          "5b5043febfd7f7c089e976d11d0f87a904881266bb96dd118b3d69b0e02aab52",
+          "e26e270d33543520abf4948980edbe62adf85564e512f43cc6da0808ca4e09a6"
+        ]
+      },
+      "affected_products": [
+        "Verus blockchain (VRSC)",
+        "Verus‑Ethereum cross‑chain bridge smart contract on Ethereum"
+      ],
+      "recommendations": [
+        "Implement deterministic, cross‑environment serialization for all checkpoint data and add unit tests that verify identical parsing on Verus and Ethereum nodes.",
+        "Cryptographically bind import requests to the exact export transaction (e.g., include export transaction hash and amount in the proof).",
+        "Introduce multi‑signature or threshold validation for notarizations to reduce reliance on a single notary set.",
+        "Deploy real‑time monitoring of notarization updates and alert on duplicate system IDs or unexpected root changes.",
+        "Conduct regular DFIR tabletop exercises that simulate cross‑chain bridge attacks to improve incident response readiness.",
+        "Audit and harden the bridge contract’s verification logic against replay and state‑root manipulation attacks."
+      ],
+      "first_seen": "2026-12-25T16:16:20.202455+00:00",
+      "last_updated": "2026-12-25T16:16:20.202468+00:00",
+      "summary": "In July 2026 attackers drained between $7.32 M and $7.54 M from the Verus‑Ethereum cross‑chain bridge by exploiting a mismatch in how Verus and Ethereum interpreted a signed checkpoint. The exploit leveraged two weaknesses: divergent parsing of notarization data and a flawed relationship between transfer proofs and the exported value, allowing fabricated import requests to be honored. No validator keys were compromised; the attack succeeded purely through logical inconsistencies in the bridge code.",
+      "analysis": "### Overview The Verus‑Ethereum bridge relies on *notarizations*—signed checkpoints that convey the Verus chain’s state root to an Ethereum smart‑contract. Each checkpoint contains a map of proof roots keyed by system ID. The Ethereum contract stores the root after verifying the notaries’ signatures and later uses it to validate import requests. ### Vulnerability Chain 1. **Inconsistent deserialization** – The same binary checkpoint is parsed differently by Verus and by the Ethereum contract. While the signature remains cryptographically valid, the fields that identify the state root are interpreted inconsistently, allowing two distinct state roots to coexist for the same signed message. 2. **Proof‑value coupling flaw** – The bridge does not cryptographically bind the amount requested in an import to the actual value exported on the source chain. An attacker can present a proof that matches the root Ethereum trusts, but claim a larger (or different) amount. ### Attack Flow 1. **Initial legitimate export** – The adversary performs a small, legitimate VRSC export from Verus to Ethereum. This export updates the notarization map and establishes a trusted root on Ethereum. 2. **Manipulation of notarizations** – By inserting a malicious entry into a later Verus notarization (duplicate system ID with a conflicting root), the attacker creates a situation where Ethereum continues to trust the earlier root while Verus now references a different one. 3. **Fabricated import** – Using the trusted root stored on Ethereum, the attacker submits an import request that includes a proof matching that root but specifies an amount that was never exported on Verus. Because the contract only checks the proof against the stored root and not the actual source‑chain transfer, the request is approved and the attacker receives the assets. ### Impact The exploit resulted in the loss of roughly **$7.3 M–$7.5 M** in VRSC tokens. No private keys were leaked, and the attack required only a deep understanding of the bridge’s serialization logic and state‑root handling. ### Mitigations Implemented (as reported) * Added stricter validation of checkpoint fields to ensure identical interpretation on both chains. * Introduced explicit binding of import amounts to source‑chain export events. * Deployed additional monitoring of notarization updates and anomalous proof‑root submissions. ### Open Issues * The underlying serialization library remains a single point of failure; any future changes must be vetted for cross‑environment parity. * The bridge still depends on a small set of notary keys; compromise of those keys would enable arbitrary checkpoint creation. ### ATT&CK Mapping * **T1565.001 – Stored Data Manipulation** – The attacker altered the stored state root data to cause the bridge to accept fraudulent import requests. * **T1190 – Exploit Public‑Facing Application** – The bridge contract’s public import function was abused due to logical flaws in its verification routine.",
+      "sources": [
+        {
+          "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+          "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
+          "source": "Securelist (Kaspersky)"
+        }
+      ]
+    },
+    {
+      "slug": "quantum-catdv-zero-day-exploitation",
+      "name": "Quantum CatDV Server and Six Apart Movable Type Zero-Day Exploits",
+      "category": "vulnerability",
+      "severity": "critical",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 1,
+      "ioc_count": 4,
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-139968",
+        "CVE-2026-144980",
+        "CVE-2026-150519",
+        "CVE-2026-154040",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactic": "stealth, persistence, privilege escalation, initial access"
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1059.005",
+          "name": "Visual Basic",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactic": "impact"
+        }
+      ],
+      "iocs": {
+        "cve": [
+          "CVE-2026-156441",
+          "CVE-2026-156442",
+          "CVE-2026-125615",
+          "CVE-2026-144980"
+        ]
+      },
+      "affected_products": [
+        "Quantum CatDV Server 10.8.0 (and earlier)",
+        "Six Apart Movable Type (all versions prior to 9.3.2)",
+        "Six Apart Movable Type Advanced 9.3.2",
+        "Six Apart Movable Type AMI (pre‑patch)"
+      ],
+      "recommendations": [
+        "Immediately apply the vendor patches: upgrade Quantum CatDV Server to version 10.8.1 and Movable Type to 9.3.2 or later.",
+        "If patching cannot be performed promptly, isolate affected servers from the network to prevent further exploitation.",
+        "Audit user accounts in CatDV for any newly created privileged accounts and disable any that are unauthorized.",
+        "Review server logs for evidence of file writes via the reporting functionality and for anomalous SQL queries or API calls.",
+        "Implement web‑application firewalls (WAF) with rules that block suspicious request patterns targeting the installation wizard and Data API endpoints.",
+        "Enforce least‑privilege principles for service accounts and restrict write permissions on the filesystem to only required directories.",
+        "Conduct threat‑hunt queries for indicators of command‑injection payloads (e.g., typical shell metacharacters) in web server access logs.",
+        "Update intrusion‑detection signatures to detect exploitation attempts of the listed CVEs.",
+        "Educate administrators on the importance of timely patch management for third‑party applications."
+      ],
+      "first_seen": "2026-12-25T16:15:05.320892+00:00",
+      "last_updated": "2026-12-25T16:15:05.320903+00:00",
+      "summary": "In December 2026, threat actors actively exploited two zero‑day vulnerabilities in Quantum CatDV Server (CVE‑2026‑156441, CVE‑2026‑156442) to create unauthorized administrator accounts and write files to the underlying host. Concurrently, two separate flaws in Six Apart Movable Type (CVE‑2026‑125615, CVE‑2026‑144980) were observed being leveraged in the wild, enabling unauthenticated command execution and data disclosure. The incidents demonstrate a high‑impact, multi‑vector attack chain affecting media‑asset management and content‑management platforms.",
+      "analysis": "### Vulnerabilities in Quantum CatDV Server - **CVE‑2026‑156441 (CVSS 9.1)** – Missing authentication on a critical function allows an unauthenticated remote attacker to create arbitrary user accounts, including privileged administrator accounts. This maps to **MITRE ATT&CK T1078 (Valid Accounts)** once the account is created. - **CVE‑2026‑156442 (CVSS 7.7)** – An SQL injection flaw that can be abused by a highly privileged authenticated user to read or modify data, representing **T1190 (Exploit Public‑Facing Application)** and **T1565.001 (Modify Data)**. **Exploitation Flow**: The actors first leveraged CVE‑2026‑156441 to provision an admin account, then authenticated to the CatDV reporting module, which permitted arbitrary file writes to the server’s filesystem. No evidence of data deletion was reported, but the capability to drop malicious binaries or alter configuration files is present. ### Vulnerabilities in Six Apart Movable Type - **CVE‑2026‑125615 (CVSS 9.3)** – Command‑injection in the installation wizard (`mt-wizard.cgi`) enables unauthenticated remote execution of OS commands. This aligns with **T1059.005 (Command and Scripting Interpreter: Unix Shell)**. - **CVE‑2026‑144980 (CVSS 8.7)** – An “observable discrepancy” in the Data API that leaks sensitive information via list endpoints, representing **T1190** and data‑exfiltration techniques. **Observed Activity**: Japan Vulnerability Notes confirmed that these Movable Type flaws have been exploited in the wild, though specific payloads or attacker objectives were not disclosed. ### Impact - Creation of privileged accounts and persistent footholds on media‑asset servers. - Arbitrary file writes that can be used to stage ransomware, web shells, or other malware. - Remote command execution on web‑application servers, potentially leading to full system compromise. - Disclosure of internal data via the Movable Type API. ### Mitigations Implemented by Vendors - Quantum released CatDV Server 10.8.1, fixing both CVEs and recommends taking affected servers offline until patched. - Six Apart patched the installation wizard and Data API in Movable Type 9.3.2 (and Advanced/AMI equivalents). ### Threat Landscape The coordinated exploitation of both media‑asset and content‑management platforms suggests a targeted campaign against organizations that rely on these tools for digital asset handling, possibly for espionage, ransomware deployment, or data theft.",
+      "sources": [
+        {
+          "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+          "source": "The Hacker News"
         }
       ]
     },

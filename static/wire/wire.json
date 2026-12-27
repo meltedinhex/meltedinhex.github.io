@@ -1,7 +1,167 @@
 {
-  "generated_at": "2026-12-26T16:01:13.910774+00:00",
-  "count": 381,
+  "generated_at": "2026-12-27T15:59:16.873640+00:00",
+  "count": 383,
   "reports": [
+    {
+      "slug": "quickfetch-digicert-skimmer",
+      "name": "QuickFetch",
+      "category": "malware",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 3,
+      "ioc_count": 8,
+      "cves": [],
+      "malware_families": [
+        "QuickFetch",
+        "PartyLine"
+      ],
+      "threat_actors": [
+        "QuickFetch",
+        "PartyLine"
+      ],
+      "ttps": [
+        {
+          "id": "T1059.007",
+          "name": "JavaScript",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "tactic": "command and control"
+        },
+        {
+          "id": "T1071.004",
+          "name": "DNS",
+          "tactic": "command and control"
+        },
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "tactic": "stealth"
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "wxqzav.com",
+          "digicert.selusogrowh.com",
+          "d1a1ru1oi5ki3f.cloudfront.net",
+          "cdn.userway.org"
+        ],
+        "ipv4": [
+          "104.234.172.128",
+          "204.194.50.215",
+          "166.0.25.163"
+        ],
+        "sha256": [
+          "789dbf42834d7ec7a8a103be4e59830778ec925cebafdb5e911ee067634466b3"
+        ]
+      },
+      "affected_products": [
+        "DigiCert shopping cart",
+        "Barnes & Noble website",
+        "Fandango ticketing platform",
+        "Gap (and subsidiaries)",
+        "Lowe’s",
+        "Spectrum",
+        "PacSun",
+        "UWorld",
+        "Penn Station",
+        "UserWay accessibility widget",
+        "SeatEngine",
+        "Boletia",
+        "The Children’s Place",
+        "Municipal tax and utility portals (parking fines, property taxes, social security, prison phone credits)",
+        "Furniture retailer checkout pages (via RenCommerce)",
+        "ArrowPOS ordering pages"
+      ],
+      "recommendations": [
+        "Implement Subresource Integrity (SRI) for all third‑party scripts and enforce strict Content‑Security‑Policy (CSP) headers to block unauthorized script sources.",
+        "Audit and rotate credentials for cloud storage services (AWS S3, Azure Blob, Google Cloud Storage) used to host third‑party JavaScript, and enable MFA and least‑privilege IAM policies.",
+        "Monitor for anomalous WebRTC connections from browsers, especially outbound UDP traffic on port 40000, and alert on connections to unknown domains.",
+        "Deploy runtime integrity monitoring (e.g., CSP‑report‑only, script‑hash verification) to detect unexpected modifications to third‑party script files.",
+        "Conduct regular supply‑chain security assessments of all third‑party services (translation layers, accessibility widgets, analytics, payment processors) and require vendors to provide SRI hashes or signed scripts.",
+        "Enable network‑level egress filtering to block outbound traffic to known malicious domains and to unknown WebRTC relay servers.",
+        "Educate developers on the risks of allowing customer‑editable JavaScript in translation or configuration files and enforce code‑review processes for any changes.",
+        "For affected merchants, invalidate compromised payment data, notify impacted customers, and consider tokenization or third‑party payment gateways that limit exposure of raw card details."
+      ],
+      "first_seen": "2026-12-23T16:15:23.154085+00:00",
+      "last_updated": "2026-12-27T15:57:17.135486+00:00",
+      "summary": "The QuickFetch threat actor has compromised third‑party JavaScript services used by high‑profile e‑commerce and payment sites, injecting a WebRTC‑based card‑skimming loader that harvests full payment details and exfiltrates them via an encrypted channel. The campaign targets supply‑chain components such as TransPerfect’s OneLink, Clarip scripts, UserWay widgets, and other hosted libraries, affecting dozens of retailers and public‑service portals across multiple countries. The skimmer operates entirely in memory, making detection difficult, and uses a shared RSA public key for data encryption.",
+      "analysis": "### Overview QuickFetch is a supply‑chain attack group that has been active since at least June 2026. The group’s primary weapon is a JavaScript‑based card‑skimming loader that is delivered through compromised third‑party scripts. The loader establishes a **WebRTC** data channel to a control server, receives a memory‑only skimmer, captures payment‑card fields (number, expiry, CVV, name, address, phone, email), encrypts the data with the group’s RSA public key, and sends it back over the same channel. ### Attack Flow 1. **Initial Compromise** – QuickFetch gains write access to configuration or script files hosted by third‑party services (e.g., TransPerfect OneLink, Clarip, UserWay, Payway, RenCommerce, ArrowPOS). The compromise appears to rely on stolen or weak cloud‑service credentials and misconfigurations. 2. **Script Injection** – A malicious `<script>` tag is added to the victim’s JavaScript bundle. The tag points to a loader hosted on attacker‑controlled domains (e.g., `wxqzav.com`, `digicert.selusogrowh.com`). In some cases the loader is disguised as legitimate libraries such as Vue, jQuery, Bootstrap, or as the UserWay accessibility widget (`cdn.userway.org/widget.js`). 3. **Gatekeeping** – The loader checks the current URL; it only activates on the target’s checkout or payment page, returning an empty response for other sites. 4. **WebRTC Connection** – The loader opens a WebRTC data channel (UDP port 40000) to a control server, bypassing traditional HTTP request logs. 5. **In‑Memory Skimmer Delivery** – The control server streams the skimmer code over the WebRTC channel; the code never appears on disk. 6. **Data Capture & Exfiltration** – When a shopper clicks *Pay*, the skimmer harvests card details, encrypts them with the attacker’s RSA public key, and transmits the ciphertext back through the same WebRTC tunnel. ### Observed Targets - **Primary victims**: DigiCert (certificate authority), Barnes & Noble, Fandango, Gap (and subsidiaries), Lowe’s, Spectrum, PacSun, UWorld, Penn Station, UserWay, SeatEngine, Boletia, The Children’s Place, and numerous municipal payment portals (tax, utility, parking, social‑security, prison‑phone credit). Guardio reports >300 compromised payment pages across eight countries, including >220 furniture‑store sites. - **Third‑party services abused**: TransPerfect OneLink, Clarip script hosting, UserWay accessibility widget, Payway checkout forms, RenCommerce JavaScript for furniture retailers, ArrowPOS JavaScript (`d1a1ru1oi5ki3f.cloudfront.net/js/app.js`). ### Infrastructure - Loader domain: `wxqzav.com` - Control‑server domain: `digicert.selusogrowh.com` - Additional malicious script host: `d1a1ru1oi5ki3f.cloudfront.net` - Compromised third‑party domains (e.g., `cdn.userway.org` for the widget) are used to blend with legitimate traffic. ### MITRE ATT&CK Mapping - **T1059.007 – JavaScript** – Malicious JavaScript injected into third‑party libraries. - **T1105 – Ingress Tool Transfer** – Delivery of the in‑memory skimmer via WebRTC. - **T1071.004 – WebRTC** – Use of WebRTC data channels for command‑and‑control and exfiltration. - **T1566.001 – Phishing (Spearphishing Link)** – Not directly observed in the public reports, but the initial credential theft for cloud services likely stems from credential‑phishing campaigns (outside the scope of the current evidence). - **T1027 – Obfuscated Files or Information** – The skimmer never appears on disk and is transmitted in an encrypted form. ### Impact The campaign has harvested full payment‑card data from multiple high‑traffic e‑commerce sites. While exact victim counts are undisclosed, the breadth of compromised sites and the use of a persistent, in‑memory loader indicate a **high‑severity** threat to both merchants and consumers.",
+      "sources": [
+        {
+          "title": "DigiCert Breach: QuickFetch Card Skimmer Found on Shopping Cart via OneLink",
+          "url": "https://socradar.io/blog/digicert-breach-quickfetch-card-skimmer/",
+          "source": "SOCRadar"
+        },
+        {
+          "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+          "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+          "source": "BleepingComputer"
+        },
+        {
+          "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+          "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
+    {
+      "slug": "adoptium-ci-secrets-leak",
+      "name": "Adoptium Marketplace Signing Key Leak",
+      "category": "breach",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 0.95,
+      "source_count": 1,
+      "ioc_count": 2,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1552.001",
+          "name": "Credentials In Files",
+          "tactic": "credential access"
+        },
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "tactic": "command and control"
+        }
+      ],
+      "iocs": {
+        "domain": [
+          "93ymtz.dnslog.cn"
+        ],
+        "ipv4": [
+          "17.0.21.1"
+        ]
+      },
+      "affected_products": [
+        "Eclipse Temurin JDK 17 (Linux x64)",
+        "Eclipse Adoptium marketplace API"
+      ],
+      "recommendations": [],
+      "first_seen": "2026-12-27T15:57:06.293640+00:00",
+      "last_updated": "2026-12-27T15:57:06.293656+00:00",
+      "summary": "In late December 2026, CI secrets—including the Eclipse Adoptium marketplace signing key—were inadvertently exposed in public GitHub Actions logs. Threat actors used the compromised key to create a forged marketplace listing that redirected the Temurin 17 JDK download URL to a malicious HTTP host for a few minutes. Although no malicious binary was observed, the incident highlights a serious supply‑chain risk for Java developers relying on the Temurin distribution.",
+      "analysis": "### Incident timeline - **15:26:50 UTC** – The bot account `adoptium-bot` opened a pull request in the public `marketplace-data` repository and merged a change that swapped the official GitHub release URL for **Temurin JDK 17.0.21.1+2 (Linux x64)** with an HTTP address `http://93ymtz.dnslog.cn`. The archive name and SHA‑256 checksum were left unchanged, and the marketplace signature files were replaced with ones generated using the leaked signing key. - **15:31:00 UTC** – The same bot account reverted the change, removing the malicious URL. ### Root cause CI workflows for two bot accounts (`eclipse-temurin-bot` and `adoptium-bot`) printed a collection of secret values (marketplace signing key, Artifactory, Docker Hub, Jenkins credentials, Slack and Codecov tokens, and three bot tokens) into GitHub Actions logs. The platform’s log‑masking feature failed to redact these values because they were emitted as plain decimal numbers. The leaked signing key was subsequently used to forge marketplace signatures, proving that the key had been obtained. ### Impact assessment - The forged listing existed for only ~4 minutes, and there is no evidence that any client downloaded a malicious payload. The unchanged checksum would cause a client that validates the hash to reject the tampered download. - The marketplace signing key signs **only the marketplace listing**, not the JDK binaries themselves, which retain separate GPG signatures. No tampering of the actual JDK release assets was observed. - Eclipse Temurin powers roughly **35 % of production Java services** (per Datadog’s June 2026 sample), so the potential impact of a successful supply‑chain attack is significant. - The incident forced Adoptium to rotate all affected secrets, take its download API offline, and pause CI workflows that depend on the API. ### Threat actor attribution One commit message described the activity as an “authorized penetration test,” but no public confirmation of a legitimate test has been provided. The lack of a clear attribution means the incident should be treated as a **potential malicious exploitation** of leaked credentials. ### MITRE ATT&CK mapping - **T1195.001 – Supply Chain Compromise: Compromise Software Dependencies and Development Tools** – The attacker leveraged a compromised signing key to alter a software distribution channel. - **T1552.001 – Unsecured Credentials: Credentials In Files** – Secrets were exposed in plaintext within CI logs. - **T1071.001 – Application Layer Protocol: Web Protocols** – The malicious URL used HTTP to host the redirected download. ### Indicators of Compromise (IOCs) - **Domain**: `93ymtz.dnslog.cn` - **URL**: `http://93ymtz.dnslog.cn` - **GitHub bot accounts**: `adoptium-bot`, `eclipse-temurin-bot` - **Compromised secret types**: marketplace signing key, Artifactory credentials, Docker Hub credentials, Jenkins credentials, Slack token, Codecov token (recorded as secret values in logs) ### Defensive gaps highlighted - Inadequate secret‑masking in CI pipelines. - Lack of mandatory code‑review for changes to critical marketplace data. - Reliance on a single signing key for marketplace listings without additional integrity checks (e.g., reproducible builds, secondary verification). ### Recommendations 1. **Rotate all compromised credentials immediately** and enforce short‑lived tokens for CI bots. 2. **Enable strict secret scanning** in CI pipelines (e.g., GitHub Advanced Security, TruffleHog) and configure log‑masking to detect numeric representations of secrets. 3. **Require peer review and multiple approvals** for any changes to the `marketplace-data` repository or other supply‑chain metadata. 4. **Implement secondary integrity verification** for marketplace listings, such as reproducible builds or double‑signing with a separate key. 5. **Monitor for anomalous URL redirects** from official distribution channels using DNS and HTTP telemetry. 6. **Educate developers on secure handling of CI secrets** and adopt the principle of least privilege for bot accounts. 7. **Audit and harden the download API** to prevent unauthorized modifications and to provide graceful degradation when the API is taken offline. 8. **Leverage checksum validation** on client side; ensure automated tooling fails builds when the checksum does not match the expected value. 9. **Establish an incident‑response playbook** for supply‑chain credential leaks, including rapid key rotation and public communication procedures.",
+      "sources": [
+        {
+          "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+          "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
     {
       "slug": "miasma-supply-chain-attack",
       "name": "AI-Driven Exploitation Campaigns",

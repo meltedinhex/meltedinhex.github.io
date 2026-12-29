@@ -1,7 +1,81 @@
 {
-  "generated_at": "2026-12-28T20:24:59.752050+00:00",
-  "count": 384,
+  "generated_at": "2026-12-29T17:35:37.725296+00:00",
+  "count": 385,
   "reports": [
+    {
+      "slug": "halo2shell-exploit",
+      "name": "Halo2Shell",
+      "category": "vulnerability",
+      "severity": "high",
+      "confidence": 1.0,
+      "faithfulness": 1.0,
+      "source_count": 2,
+      "ioc_count": 4,
+      "cves": [],
+      "malware_families": [],
+      "threat_actors": [],
+      "ttps": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "tactic": "initial access"
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "tactic": "stealth, persistence, privilege escalation, initial access"
+        },
+        {
+          "id": "T1059.001",
+          "name": "PowerShell",
+          "tactic": "execution"
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for Privilege Escalation",
+          "tactic": "privilege escalation"
+        }
+      ],
+      "iocs": {
+        "ipv4": [
+          "103.77.192.145",
+          "69.8.133.250",
+          "213.218.161.200",
+          "95.139.171.96"
+        ]
+      },
+      "affected_products": [
+        "HaloPSA (self‑hosted) versions prior to 2.250.115 (stable) and 2.264.9 (beta)"
+      ],
+      "recommendations": [
+        "Apply HaloPSA patches immediately (v2.250.115 stable or v2.264.9 beta).",
+        "For on‑premises deployments, take the service offline until the patch is verified.",
+        "Deploy the recommended Web Application Firewall (WAF) rules provided by Halo to block the identified request patterns.",
+        "Block the malicious IP addresses at the perimeter and monitor for any additional sources.",
+        "Search IIS and web server logs for the listed User‑Agent strings and request paths (e.g., `/Attachments/SentItems/.`, `/api/Tickets` with `bulkresponse=true`).",
+        "Audit the HaloPSA database for temporary API keys, assets prefixed with `HALOPSA-OP-`, and the custom field `HALOPSA_OP_SQL`; revoke any suspicious keys.",
+        "Remove or quarantine any files matching the `*.rxt`, `w-*.js`, `h-*.exe`, `r-*.ps1` patterns from the server file system.",
+        "Rotate all administrator passwords and regenerate API keys after patching.",
+        "Implement multi‑factor authentication for HaloPSA admin accounts and restrict API access to trusted IP ranges.",
+        "Continuously monitor for abnormal API activity and enforce least‑privilege principles for integration credentials."
+      ],
+      "first_seen": "2026-12-28T19:43:05.777153+00:00",
+      "last_updated": "2026-12-29T17:06:22.897865+00:00",
+      "summary": "A publicly disclosed zero‑day vulnerability in the HaloPSA professional services automation platform, dubbed Halo2Shell, allows unauthenticated attackers to obtain administrator API keys, reset the admin password and execute commands on the Windows server with SYSTEM privileges. Active exploitation was observed from three IP addresses targeting unpatched self‑hosted instances, prompting Halo to temporarily take all services offline and release emergency patches.",
+      "analysis": "### Overview The Halo2Shell exploit chain targets the `/api/tickets` endpoint of HaloPSA, a ticketing and PSA solution used by managed service providers. The vulnerability is unauthenticated and can be leveraged to create an administrator API key, reset the admin password, and ultimately spawn a SYSTEM‑level shell on the underlying Windows host. The attack abuses the **SeImpersonate** privilege and the **McpManagementService** COM object reference trick to elevate privileges. ### Exploitation Timeline - **27 Dec 2026** – Independent researcher Sean Bales releases PoC code on GitHub and publicly discloses the flaw (no CVE assigned). Halo posts an incident notice and applies temporary WAF rules. - **28 Dec 2026** – Halo takes all hosted instances offline, patches the vulnerability, and advises on‑prem customers to shut down their deployments until a fix is applied. - **28 Dec 2026 (later)** – Huntress SOC detects active exploitation against at least one organization. Three source IPs generated 223 exploit attempts within minutes. ### Attack Flow 1. **Initial Access** – The attacker sends crafted HTTP requests to `/api/tickets` (or related API endpoints) without authentication (ATT&CK T1190 – *Exploitation of Public‑Facing Application*). 2. **Privilege Escalation & Credential Manipulation** – By abusing the COM object, the exploit creates a temporary admin API key and resets the admin password (ATT&CK T1078 – *Valid Accounts*; ATT&CK T1068 – *Exploitation for Privilege Escalation*). 3. **Command Execution** – With the newly minted admin token, the attacker runs arbitrary programs/binaries, achieving SYSTEM‑level code execution (ATT&CK T1059.001 – *Command Shell*). 4. **Post‑Exploitation Activity** – The tool writes files to the web root (e.g., `web.config` in a `SentItems` folder, `w-<hex>.js`, `h-<hex>.exe`, `r-<hex>.ps1`) and stores temporary API keys and custom fields in the database. ### Observed Indicators - **IP addresses**: `103.77.192.145`, `69.8.133.250`, `213.218.161.200` - **User‑Agent strings**: `Halo2Shell/1.0`, `Halo2Shell-probe/1.0`, `python-requests/2.28.1`, `curl/7.88.1`, `Mozilla/5.0 (halo-fp)` - **HTTP request patterns**: - Paths containing `/Attachments/SentItems/.` - POST to `/api/EmailTemplate/preview` and `/api/EmailStore` from non‑browser clients - Rapid succession of POST `/api/Tickets` returning HTTP 200/201 with `bulkresponse=true` in the query string - **File artifacts on the server**: - `web.config` placed inside a `SentItems` directory - Text files named `t-<hex>.rxt` and `p-<hex>.rxt` - Executable/script files named `w-<hex>.js`, `h-<hex>.exe`, `r-<hex>.ps1` - **Database records**: - Temporary API key entries labeled *HALOPSA operator temporary API key* - Asset inventory numbers prefixed with `HALOPSA-OP-` - Custom field `HALOPSA_OP_SQL` ### Impact Successful exploitation grants full administrative control over the HaloPSA instance, enabling attackers to exfiltrate data, pivot to client environments managed through HaloPSA integrations, and maintain persistence via created scripts/binaries. The observed incident was contained before further lateral movement, but the potential impact on MSPs and their downstream customers is significant.",
+      "sources": [
+        {
+          "title": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+          "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+          "source": "Huntress"
+        },
+        {
+          "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "source": "The Hacker News"
+        }
+      ]
+    },
     {
       "slug": "steam-wallpaper-malware",
       "name": "Infostealer Malware Distribution Campaigns",
